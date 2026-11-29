@@ -128,6 +128,9 @@ h1{font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.03em;margin
 .match-row:last-child{border-bottom:0}
 .match-row:hover{background:#17212f}
 .match-row.live{background:linear-gradient(90deg,rgba(185,243,107,.08),transparent 60%);box-shadow:inset 3px 0 0 var(--accent)}
+.team-rank{display:inline-block;margin-left:5px;color:var(--muted);font-size:10px;font-weight:600;white-space:nowrap;vertical-align:baseline}
+.modal-team-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.modal-team-rank{font-size:11px;line-height:1.2;font-weight:600;color:var(--muted)}
 
 /* Standings Zones */
 #tableBody tr.zone-ucl td:first-child{box-shadow:inset 3px 0 0 var(--z-ucl)}
@@ -1124,22 +1127,172 @@ SUNDAY — April 4, 2027 (8 matches)
    CORE DATA & STATE
    ══════════════════════════════════════════════════════════════ */
 const MATCHDAY_OFFSET = 10;
+
+const FLAG_SVG = {
+  "🇦🇹": ["Austria", '<path fill="#ED2939" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/>'],
+  "🇨🇿": ["Czechia", '<path fill="#fff" d="M0 0h30v10H0z"/><path fill="#D7141A" d="M0 10h30v10H0z"/><path fill="#11457E" d="M0 0l15 10L0 20z"/>'],
+  "🇩🇪": ["Germany", '<path d="M0 0h30v6.67H0z"/><path fill="#D00" d="M0 6.67h30v6.66H0z"/><path fill="#FFCE00" d="M0 13.33h30V20H0z"/>'],
+  "🇭🇺": ["Hungary", '<path fill="#CE2939" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#477050" d="M0 13.33h30V20H0z"/>'],
+  "🇱🇮": ["Liechtenstein", '<path fill="#002B7F" d="M0 0h30v10H0z"/><path fill="#CE1126" d="M0 10h30v10H0z"/><circle cx="7" cy="5" r="2.2" fill="#FFD83D"/>'],
+  "🇵🇱": ["Poland", '<path fill="#fff" d="M0 0h30v10H0z"/><path fill="#DC143C" d="M0 10h30v10H0z"/>'],
+  "🇸🇰": ["Slovakia", '<path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#0B4EA2" d="M0 6.67h30v6.66H0z"/><path fill="#EE1C25" d="M0 13.33h30V20H0z"/><path fill="#EE1C25" stroke="#fff" stroke-width=".7" d="M6 4.5h7v5.2c0 2.4-3.5 3.6-3.5 3.6S6 12.1 6 9.7z"/>'],
+  "🇸🇮": ["Slovenia", '<path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#005DA4" d="M0 6.67h30v6.66H0z"/><path fill="#ED1C24" d="M0 13.33h30V20H0z"/><path fill="#005DA4" stroke="#fff" stroke-width=".6" d="M5 3.5h6v4.5c0 2-3 3-3 3S5 10 5 8z"/>'],
+  "🇨🇭": ["Switzerland", '<path fill="#D52B1E" d="M0 0h30v20H0z"/><path fill="#fff" d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z"/>'],
+  "🇪🇸": ["Spain", '<path fill="#AA151B" d="M0 0h30v20H0z"/><path fill="#F1BF00" d="M0 5h30v10H0z"/>'],
+  "🇫🇷": ["France", '<path fill="#002395" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ED2939" d="M20 0h10v20H20z"/>'],
+  "🇷🇸": ["Serbia", '<path fill="#C6363C" d="M0 0h30v6.67H0z"/><path fill="#0C4076" d="M0 6.67h30v6.66H0z"/><path fill="#fff" d="M0 13.33h30V20H0z"/><path fill="#C6363C" stroke="#fff" stroke-width=".5" d="M5 4h6v5c0 2-3 3-3 3S5 11 5 9z"/>'],
+  "🇵🇹": ["Portugal", '<path fill="#046A38" d="M0 0h12v20H0z"/><path fill="#DA291C" d="M12 0h18v20H12z"/><circle cx="12" cy="10" r="4" fill="#FFE900" stroke="#fff" stroke-width=".5"/>'],
+  "🇬🇷": ["Greece", '<path fill="#0D5EAF" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 2.22h30v2.22H0zM0 6.67h30v2.22H0zM0 11.11h30v2.22H0zM0 15.55h30v2.22H0z"/><path fill="#0D5EAF" d="M0 0h12v10H0z"/><path fill="#fff" d="M4 0h4v10H4zM0 3h12v4H0z"/>'],
+  "🇭🇷": ["Croatia", '<path fill="#FF0000" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#171796" d="M0 13.33h30V20H0z"/><path fill="#FF0000" stroke="#fff" stroke-width=".5" d="M10 5h10v8c0 3-5 5-5 5s-5-2-5-5z"/>'],
+  "🇳🇱": ["Netherlands", '<path fill="#AE1C28" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#21468B" d="M0 13.33h30V20H0z"/>'],
+  "🇧🇪": ["Belgium", '<path fill="#000" d="M0 0h10v20H0z"/><path fill="#FDDA24" d="M10 0h10v20H10z"/><path fill="#EF3340" d="M20 0h10v20H20z"/>'],
+  "🇩🇰": ["Denmark", '<path fill="#C8102E" d="M0 0h30v20H0z"/><path fill="#fff" d="M9 0h4v20H9zM0 8h30v4H0z"/>'],
+  "🇸🇪": ["Sweden", '<path fill="#006AA7" d="M0 0h30v20H0z"/><path fill="#FECC00" d="M9 0h4v20H9zM0 8h30v4H0z"/>'],
+  "🇮🇹": ["Italy", '<path fill="#009246" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#CE2B37" d="M20 0h10v20H20z"/>'],
+  "🇧🇷": ["Brazil", '<path fill="#009C3B" d="M0 0h30v20H0z"/><path fill="#FFDF00" d="M15 2l13 8-13 8L2 10z"/><circle cx="15" cy="10" r="4" fill="#002776"/>'],
+  "🇦🇷": ["Argentina", '<path fill="#75AADB" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><circle cx="15" cy="10" r="2" fill="#F6B40E"/>'],
+  "🇳🇬": ["Nigeria", '<path fill="#008751" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#008751" d="M20 0h10v20H20z"/>'],
+  "🇺🇦": ["Ukraine", '<path fill="#0057B7" d="M0 0h30v10H0z"/><path fill="#FFD700" d="M0 10h30v10H0z"/>'],
+  "🇹🇷": ["Turkey", '<path fill="#E30A17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="4" fill="#fff"/><circle cx="12.5" cy="10" r="3.2" fill="#E30A17"/><circle cx="16" cy="10" r="1" fill="#fff"/>'],
+  "🇧🇦": ["Bosnia", '<path fill="#002F6C" d="M0 0h30v20H0z"/><path fill="#FECB00" d="M0 0l20 20H0z"/><path fill="#fff" d="M14 2.5l1.5 1-1.5 1-1.5-1zM11 6l1.5 1-1.5 1-1.5-1zM8 9.5l1.5 1-1.5 1-1.5-1zM5 13l1.5 1-1.5 1-1.5-1zM17 6l1.5 1-1.5 1-1.5-1zM20 9.5l1.5 1-1.5 1-1.5-1zM23 13l1.5 1-1.5 1-1.5-1zM26 16.5l1.5 1-1.5 1-1.5-1z"/>'],
+  "🇦🇱": ["Albania", '<path fill="#E41E20" d="M0 0h30v20H0z"/><path fill="#000" d="M15 5l-3 3h2l-1 2 2-1 2 1-1-2h2z"/>'],
+  "🇲🇰": ["North Macedonia", '<path fill="#D20000" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="3" fill="#FFE600"/><path fill="#FFE600" d="M15 0v5M15 15v5M0 10h5M25 10h5"/>'],
+  "🏴󠁧󠁢󠁥󠁮󠁧󠁿": ["England", '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#CE1124" d="M12 0h6v20h-6zM0 7h30v6H0z"/>']
+};
+
 const FIRST_NAMES = ["J.", "M.", "T.", "L.", "P.", "A.", "D.", "R.", "K.", "S.", "F.", "B.", "C.", "E.", "G.", "H.", "I.", "O.", "V.", "N.", "U.", "Z.", "Y.", "X."];
 const LAST_NAMES = ["Novák", "Kowalski", "Horváth", "Schmid", "Nowak", "Kovács", "Fischer", "Weber", "Mägi", "Varga", "Popescu", "Müller", "Jensen", "Lindqvist", "Bakker", "Šimić", "Petrov", "Virtanen", "Dvořák", "Horvat", "Lehner", "Kováč", "Kranjc", "Mlakar", "Novak", "Zupan", "Kralj", "Pavlin", "Kozel", "Babič", "Jurić", "Matić", "Babić", "Tomić", "Kovačić", "Božić", "Blažević", "Grgić", "Pavlović", "Radić"];
 
-const MATTERHORN_STARTING_XI = [
-    { pos: "GK", name: "Miguel Bañuz", nat: "🇪🇸" },
-    { pos: "RB", name: "Lukas Steiner", nat: "🇨🇭" },
-    { pos: "CB", name: "Niko Varga", nat: "🇭🇷" },
-    { pos: "CB", name: "Matthias Frei", nat: "🇨🇭" },
-    { pos: "LB", name: "Adrien Moreau", nat: "🇫🇷" },
-    { pos: "CDM", name: "Jonas Baumann", nat: "🇨🇭" },
-    { pos: "CM", name: "Milan Kovačević", nat: "🇷🇸" },
-    { pos: "CAM", name: "Daniel Costa", nat: "🇵🇹" },
-    { pos: "RW", name: "Alejandro García", nat: "🇪🇸" },
-    { pos: "LW", name: "Nikolaos Papadopoulos", nat: "🇬🇷" },
-    { pos: "ST", name: "Luka Rdekovič", nat: "🇭🇷" }
-];
+const BUILT_IN_SQUADS = {
+    "FK Vltava Praha": [
+        { pos: "GK", name: "Aren Vardin", nat: "🇨🇿" }, { pos: "RB", name: "Milan Varvek", nat: "🇨🇿" }, { pos: "CB", name: "Tomas Varlorn", nat: "🇨🇿" }, { pos: "CB", name: "Niko Varvich", nat: "🇨🇿" }, { pos: "LB", name: "Dario Vardaro", nat: "🇨🇿" }, { pos: "CDM", name: "Lukas Varsen", nat: "🇨🇿" }, { pos: "CM", name: "Mateo Varmir", nat: "🇨🇿" }, { pos: "CAM", name: "Bastian Varvane", nat: "🇪🇸" }, { pos: "RW", name: "Emil Varkell", nat: "🇨🇿" }, { pos: "LW", name: "Sandro Varzic", nat: "🇧🇷" }, { pos: "ST", name: "Adrian Vartov", nat: "🇨🇿" },
+        { pos: "GK", name: "Filip Varren", nat: "🇨🇿" }, { pos: "DEF", name: "Noel Vardell", nat: "🇳🇱" }, { pos: "DEF", name: "Viktor Varvar", nat: "🇨🇿" }, { pos: "MID", name: "Leon Veldin", nat: "🇧🇷" }, { pos: "MID", name: "Marko Velvek", nat: "🇨🇿" }, { pos: "FWD", name: "Jan Vellorn", nat: "🇨🇿" }, { pos: "FWD", name: "Tobias Velvich", nat: "🇳🇬" }
+    ],
+    "Maribor Crown": [
+        { pos: "GK", name: "Ruben Veldaro", nat: "🇸🇮" }, { pos: "RB", name: "Ivo Velsen", nat: "🇸🇮" }, { pos: "CB", name: "Alen Velmir", nat: "🇸🇮" }, { pos: "CB", name: "Deni Velvane", nat: "🇸🇮" }, { pos: "LB", name: "Marek Velkell", nat: "🇸🇮" }, { pos: "CDM", name: "Oskar Velzic", nat: "🇸🇮" }, { pos: "CM", name: "Elias Veltov", nat: "🇭🇷" }, { pos: "CAM", name: "Robin Velren", nat: "🇸🇮" }, { pos: "RW", name: "Miro Veldell", nat: "🇷🇸" }, { pos: "LW", name: "Damir Velvar", nat: "🇸🇮" }, { pos: "ST", name: "Karlo Vovdin", nat: "🇸🇮" },
+        { pos: "GK", name: "Andrej Vovvek", nat: "🇸🇮" }, { pos: "DEF", name: "Petar Vovlorn", nat: "🇧🇦" }, { pos: "DEF", name: "Loris Vovvich", nat: "🇸🇮" }, { pos: "MID", name: "Stefan Vovdaro", nat: "🇸🇮" }, { pos: "MID", name: "Gregor Vovsen", nat: "🇦🇱" }, { pos: "FWD", name: "Matis Vovmir", nat: "🇸🇮" }, { pos: "FWD", name: "Joris Vovvane", nat: "🇸🇮" }
+    ],
+    "Ljubljana Vihor": [
+        { pos: "GK", name: "Tilen Vovkell", nat: "🇸🇮" }, { pos: "RB", name: "Bruno Vovzic", nat: "🇸🇮" }, { pos: "CB", name: "Rafael Vovtov", nat: "🇸🇮" }, { pos: "CB", name: "Elian Vovren", nat: "🇸🇮" }, { pos: "LB", name: "Aren Vovdell", nat: "🇸🇮" }, { pos: "CDM", name: "Milan Vovvar", nat: "🇸🇮" }, { pos: "CM", name: "Tomas Vundin", nat: "🇭🇷" }, { pos: "CAM", name: "Niko Vunvek", nat: "🇸🇮" }, { pos: "RW", name: "Dario Vunlorn", nat: "🇸🇮" }, { pos: "LW", name: "Lukas Vunvich", nat: "🇸🇮" }, { pos: "ST", name: "Mateo Vundaro", nat: "🇧🇷" },
+        { pos: "GK", name: "Bastian Vunsen", nat: "🇸🇮" }, { pos: "DEF", name: "Emil Vunmir", nat: "🇸🇮" }, { pos: "DEF", name: "Sandro Vunvane", nat: "🇲🇰" }, { pos: "MID", name: "Adrian Vunkell", nat: "🇸🇮" }, { pos: "MID", name: "Filip Vunzic", nat: "🇷🇸" }, { pos: "FWD", name: "Noel Vuntov", nat: "🇸🇮" }, { pos: "FWD", name: "Viktor Vunren", nat: "🇸🇮" }
+    ],
+    "Brno Viktoria": [
+        { pos: "GK", name: "Leon Vundell", nat: "🇨🇿" }, { pos: "RB", name: "Marko Vunvar", nat: "🇨🇿" }, { pos: "CB", name: "Jan Vekdin", nat: "🇨🇿" }, { pos: "CB", name: "Tobias Vekvek", nat: "🇨🇿" }, { pos: "LB", name: "Ruben Veklorn", nat: "🇨🇿" }, { pos: "CDM", name: "Ivo Vekvich", nat: "🇨🇿" }, { pos: "CM", name: "Alen Vekdaro", nat: "🇨🇿" }, { pos: "CAM", name: "Deni Veksen", nat: "🇦🇹" }, { pos: "RW", name: "Marek Vekmir", nat: "🇨🇿" }, { pos: "LW", name: "Oskar Vekvane", nat: "🇨🇿" }, { pos: "ST", name: "Elias Vekkell", nat: "🇳🇬" },
+        { pos: "GK", name: "Robin Vekzic", nat: "🇨🇿" }, { pos: "DEF", name: "Miro Vektov", nat: "🇨🇿" }, { pos: "DEF", name: "Damir Vekren", nat: "🇨🇿" }, { pos: "MID", name: "Karlo Vekdell", nat: "🇳🇱" }, { pos: "MID", name: "Andrej Vekvar", nat: "🇨🇿" }, { pos: "FWD", name: "Petar Visdin", nat: "🇨🇿" }, { pos: "FWD", name: "Loris Visvek", nat: "🇨🇿" }
+    ],
+    "Dresden Adler": [
+        { pos: "GK", name: "Stefan Vislorn", nat: "🇩🇪" }, { pos: "RB", name: "Gregor Visvich", nat: "🇫🇷" }, { pos: "CB", name: "Matis Visdaro", nat: "🇩🇪" }, { pos: "CB", name: "Joris Vissen", nat: "🇩🇪" }, { pos: "LB", name: "Tilen Vismir", nat: "🇩🇪" }, { pos: "CDM", name: "Bruno Visvane", nat: "🇩🇪" }, { pos: "CM", name: "Rafael Viskell", nat: "🇩🇪" }, { pos: "CAM", name: "Elian Viszic", nat: "🇩🇪" }, { pos: "RW", name: "Aren Vistov", nat: "🇳🇱" }, { pos: "LW", name: "Milan Visren", nat: "🇩🇪" }, { pos: "ST", name: "Tomas Visdell", nat: "🇩🇪" },
+        { pos: "GK", name: "Niko Visvar", nat: "🇩🇪" }, { pos: "DEF", name: "Dario Vordin", nat: "🇩🇪" }, { pos: "DEF", name: "Lukas Vorvek", nat: "🇩🇪" }, { pos: "MID", name: "Mateo Vorlorn", nat: "🇩🇪" }, { pos: "MID", name: "Bastian Vorvich", nat: "🇭🇷" }, { pos: "FWD", name: "Emil Vordaro", nat: "🇩🇪" }, { pos: "FWD", name: "Sandro Vorsen", nat: "🇩🇪" }
+    ],
+    "KS Krakovia": [
+        { pos: "GK", name: "Adrian Vormir", nat: "🇵🇱" }, { pos: "RB", name: "Filip Vorvane", nat: "🇵🇱" }, { pos: "CB", name: "Noel Vorkell", nat: "🇩🇪" }, { pos: "CB", name: "Viktor Vorzic", nat: "🇵🇱" }, { pos: "LB", name: "Leon Vortov", nat: "🇵🇱" }, { pos: "CDM", name: "Marko Vorren", nat: "🇵🇱" }, { pos: "CM", name: "Jan Vordell", nat: "🇵🇱" }, { pos: "CAM", name: "Tobias Vorvar", nat: "🇵🇱" }, { pos: "RW", name: "Ruben Vavdin", nat: "🇵🇱" }, { pos: "LW", name: "Ivo Vavvek", nat: "🇵🇱" }, { pos: "ST", name: "Alen Vavlorn", nat: "🇦🇷" },
+        { pos: "GK", name: "Deni Vavvich", nat: "🇵🇱" }, { pos: "DEF", name: "Marek Vavdaro", nat: "🇵🇱" }, { pos: "DEF", name: "Oskar Vavsen", nat: "🇵🇱" }, { pos: "MID", name: "Elias Vavmir", nat: "🇵🇱" }, { pos: "MID", name: "Robin Vavvane", nat: "🇵🇱" }, { pos: "FWD", name: "Miro Vavkell", nat: "🇵🇱" }, { pos: "FWD", name: "Damir Vavzic", nat: "🇵🇱" }
+    ],
+    "Matterhorn FC": [
+        { pos: "GK", name: "Karlo Vavtov", nat: "🇪🇸" }, { pos: "RB", name: "Andrej Vavren", nat: "🇨🇭" }, { pos: "CB", name: "Petar Vavdell", nat: "🇭🇷" }, { pos: "CB", name: "Loris Vavvar", nat: "🇨🇭" }, { pos: "LB", name: "Stefan Vendin", nat: "🇫🇷" }, { pos: "CDM", name: "Gregor Venvek", nat: "🇨🇭" }, { pos: "CM", name: "Matis Venlorn", nat: "🇷🇸" }, { pos: "CAM", name: "Joris Venvich", nat: "🇵🇹" }, { pos: "RW", name: "Tilen Vendaro", nat: "🇪🇸" }, { pos: "LW", name: "Bruno Vensen", nat: "🇬🇷" }, { pos: "ST", name: "Luka Rdekovič", nat: "🇭🇷" },
+        { pos: "GK", name: "Rafael Venmir", nat: "🇨🇭" }, { pos: "DEF", name: "Elian Venvane", nat: "🇨🇭" }, { pos: "DEF", name: "Aren Venkell", nat: "🇨🇭" }, { pos: "MID", name: "Milan Venzic", nat: "🇨🇭" }, { pos: "MID", name: "Tomas Ventov", nat: "🇨🇭" }, { pos: "FWD", name: "Niko Venren", nat: "🇨🇭" }, { pos: "FWD", name: "Dario Vendell", nat: "🇨🇭" }
+    ],
+    "Bratislava Falcons": [
+        { pos: "GK", name: "Lukas Venvar", nat: "🇸🇰" }, { pos: "RB", name: "Mateo Vikdin", nat: "🇸🇰" }, { pos: "CB", name: "Bastian Vikvek", nat: "🇸🇰" }, { pos: "CB", name: "Emil Viklorn", nat: "🇸🇰" }, { pos: "LB", name: "Sandro Vikvich", nat: "🇸🇰" }, { pos: "CDM", name: "Adrian Vikdaro", nat: "🇸🇰" }, { pos: "CM", name: "Filip Viksen", nat: "🇨🇿" }, { pos: "CAM", name: "Noel Vikmir", nat: "🇸🇰" }, { pos: "RW", name: "Viktor Vikvane", nat: "🇸🇰" }, { pos: "LW", name: "Leon Vikkell", nat: "🇸🇰" }, { pos: "ST", name: "Marko Vikzic", nat: "🇦🇹" },
+        { pos: "GK", name: "Jan Viktov", nat: "🇸🇰" }, { pos: "DEF", name: "Tobias Vikren", nat: "🇸🇰" }, { pos: "DEF", name: "Ruben Vikdell", nat: "🇸🇰" }, { pos: "MID", name: "Ivo Vikvar", nat: "🇸🇰" }, { pos: "MID", name: "Alen Valdin", nat: "🇨🇿" }, { pos: "FWD", name: "Deni Valvek", nat: "🇸🇰" }, { pos: "FWD", name: "Marek Vallorn", nat: "🇸🇰" }
+    ],
+    "FC Vaduzberg": [
+        { pos: "GK", name: "Oskar Valvich", nat: "🇱🇮" }, { pos: "RB", name: "Elias Valdaro", nat: "🇱🇮" }, { pos: "CB", name: "Robin Valsen", nat: "🇱🇮" }, { pos: "CB", name: "Miro Valmir", nat: "🇱🇮" }, { pos: "LB", name: "Damir Valvane", nat: "🇱🇮" }, { pos: "CDM", name: "Karlo Valkell", nat: "🇨🇭" }, { pos: "CM", name: "Andrej Valzic", nat: "🇱🇮" }, { pos: "CAM", name: "Petar Valtov", nat: "🇱🇮" }, { pos: "RW", name: "Loris Valren", nat: "🇱🇮" }, { pos: "LW", name: "Stefan Valdell", nat: "🇱🇮" }, { pos: "ST", name: "Gregor Valvar", nat: "🇦🇹" },
+        { pos: "GK", name: "Matis Vumdin", nat: "🇱🇮" }, { pos: "DEF", name: "Joris Vumvek", nat: "🇱🇮" }, { pos: "DEF", name: "Tilen Vumlorn", nat: "🇱🇮" }, { pos: "MID", name: "Bruno Vumvich", nat: "🇱🇮" }, { pos: "MID", name: "Rafael Vumdaro", nat: "🇱🇮" }, { pos: "FWD", name: "Elian Vumsen", nat: "🇱🇮" }, { pos: "FWD", name: "Aren Vummir", nat: "🇱🇮" }
+    ],
+    "MSK Dunaj": [
+        { pos: "GK", name: "Milan Vumvane", nat: "🇸🇰" }, { pos: "RB", name: "Tomas Vumkell", nat: "🇸🇰" }, { pos: "CB", name: "Niko Vumzic", nat: "🇸🇰" }, { pos: "CB", name: "Dario Vumtov", nat: "🇸🇰" }, { pos: "LB", name: "Lukas Vumren", nat: "🇸🇰" }, { pos: "CDM", name: "Mateo Vumdell", nat: "🇸🇰" }, { pos: "CM", name: "Bastian Vumvar", nat: "🇭🇺" }, { pos: "CAM", name: "Emil Vesdin", nat: "🇸🇰" }, { pos: "RW", name: "Sandro Vesvek", nat: "🇸🇰" }, { pos: "LW", name: "Adrian Veslorn", nat: "🇸🇰" }, { pos: "ST", name: "Filip Vesvich", nat: "🇨🇿" },
+        { pos: "GK", name: "Noel Vesdaro", nat: "🇸🇰" }, { pos: "DEF", name: "Viktor Vessen", nat: "🇸🇰" }, { pos: "DEF", name: "Leon Vesmir", nat: "🇸🇰" }, { pos: "MID", name: "Marko Vesvane", nat: "🇸🇰" }, { pos: "MID", name: "Jan Veskell", nat: "🇭🇷" }, { pos: "FWD", name: "Tobias Veszic", nat: "🇸🇰" }, { pos: "FWD", name: "Ruben Vestov", nat: "🇸🇰" }
+    ],
+    "Grazer Sturmfeld": [
+        { pos: "GK", name: "Ivo Vesren", nat: "🇦🇹" }, { pos: "RB", name: "Alen Vesdell", nat: "🇦🇹" }, { pos: "CB", name: "Deni Vesvar", nat: "🇦🇹" }, { pos: "CB", name: "Marek Vyrdin", nat: "🇦🇹" }, { pos: "LB", name: "Oskar Vyrvek", nat: "🇦🇹" }, { pos: "CDM", name: "Elias Vyrlorn", nat: "🇩🇪" }, { pos: "CM", name: "Robin Vyrvich", nat: "🇦🇹" }, { pos: "CAM", name: "Miro Vyrdaro", nat: "🇦🇹" }, { pos: "RW", name: "Damir Vyrsen", nat: "🇦🇹" }, { pos: "LW", name: "Karlo Vyrmir", nat: "🇦🇹" }, { pos: "ST", name: "Andrej Vyrvane", nat: "🇸🇮" },
+        { pos: "GK", name: "Petar Vyrkell", nat: "🇦🇹" }, { pos: "DEF", name: "Loris Vyrzic", nat: "🇦🇹" }, { pos: "DEF", name: "Stefan Vyrtov", nat: "🇦🇹" }, { pos: "MID", name: "Gregor Vyrren", nat: "🇦🇹" }, { pos: "MID", name: "Matis Vyrdell", nat: "🇦🇹" }, { pos: "FWD", name: "Joris Vyrvar", nat: "🇦🇹" }, { pos: "FWD", name: "Tilen Kardin", nat: "🇦🇹" }
+    ],
+    "VfB Eisenstadt": [
+        { pos: "GK", name: "Bruno Karvek", nat: "🇩🇪" }, { pos: "RB", name: "Rafael Karlorn", nat: "🇩🇪" }, { pos: "CB", name: "Elian Karvich", nat: "🇩🇪" }, { pos: "CB", name: "Aren Kardaro", nat: "🇩🇪" }, { pos: "LB", name: "Milan Karsen", nat: "🇩🇪" }, { pos: "CDM", name: "Tomas Karmir", nat: "🇩🇪" }, { pos: "CM", name: "Niko Karvane", nat: "🇩🇪" }, { pos: "CAM", name: "Dario Karkell", nat: "🇦🇹" }, { pos: "RW", name: "Lukas Karzic", nat: "🇩🇪" }, { pos: "LW", name: "Mateo Kartov", nat: "🇩🇪" }, { pos: "ST", name: "Bastian Karren", nat: "🇩🇪" },
+        { pos: "GK", name: "Emil Kardell", nat: "🇩🇪" }, { pos: "DEF", name: "Sandro Karvar", nat: "🇩🇪" }, { pos: "DEF", name: "Adrian Keldin", nat: "🇩🇪" }, { pos: "MID", name: "Filip Kelvek", nat: "🇩🇪" }, { pos: "MID", name: "Noel Kellorn", nat: "🇨🇭" }, { pos: "FWD", name: "Viktor Kelvich", nat: "🇩🇪" }, { pos: "FWD", name: "Leon Keldaro", nat: "🇩🇪" }
+    ],
+    "FC Alpenbruck": [
+        { pos: "GK", name: "Marko Kelsen", nat: "🇦🇹" }, { pos: "RB", name: "Jan Kelmir", nat: "🇦🇹" }, { pos: "CB", name: "Tobias Kelvane", nat: "🇦🇹" }, { pos: "CB", name: "Ruben Kelkell", nat: "🇦🇹" }, { pos: "LB", name: "Ivo Kelzic", nat: "🇦🇹" }, { pos: "CDM", name: "Alen Keltov", nat: "🇦🇹" }, { pos: "CM", name: "Deni Kelren", nat: "🇦🇹" }, { pos: "CAM", name: "Marek Keldell", nat: "🇦🇹" }, { pos: "RW", name: "Oskar Kelvar", nat: "🇦🇹" }, { pos: "LW", name: "Elias Kovdin", nat: "🇦🇹" }, { pos: "ST", name: "Robin Kovvek", nat: "🇷🇸" },
+        { pos: "GK", name: "Miro Kovlorn", nat: "🇦🇹" }, { pos: "DEF", name: "Damir Kovvich", nat: "🇦🇹" }, { pos: "DEF", name: "Karlo Kovdaro", nat: "🇦🇹" }, { pos: "MID", name: "Andrej Kovsen", nat: "🇦🇹" }, { pos: "MID", name: "Petar Kovmir", nat: "🇦🇹" }, { pos: "FWD", name: "Loris Kovvane", nat: "🇦🇹" }, { pos: "FWD", name: "Stefan Kovkell", nat: "🇦🇹" }
+    ],
+    "FC Moravsky": [
+        { pos: "GK", name: "Gregor Kovzic", nat: "🇨🇿" }, { pos: "RB", name: "Matis Kovtov", nat: "🇨🇿" }, { pos: "CB", name: "Joris Kovren", nat: "🇨🇿" }, { pos: "CB", name: "Tilen Kovdell", nat: "🇸🇰" }, { pos: "LB", name: "Bruno Kovvar", nat: "🇨🇿" }, { pos: "CDM", name: "Rafael Kundin", nat: "🇨🇿" }, { pos: "CM", name: "Elian Kunvek", nat: "🇨🇿" }, { pos: "CAM", name: "Aren Kunlorn", nat: "🇨🇿" }, { pos: "RW", name: "Milan Kunvich", nat: "🇵🇱" }, { pos: "LW", name: "Tomas Kundaro", nat: "🇨🇿" }, { pos: "ST", name: "Niko Kunsen", nat: "🇨🇿" },
+        { pos: "GK", name: "Dario Kunmir", nat: "🇨🇿" }, { pos: "DEF", name: "Lukas Kunvane", nat: "🇨🇿" }, { pos: "DEF", name: "Mateo Kunkell", nat: "🇨🇿" }, { pos: "MID", name: "Bastian Kunzic", nat: "🇨🇿" }, { pos: "MID", name: "Emil Kuntov", nat: "🇨🇿" }, { pos: "FWD", name: "Sandro Kunren", nat: "🇨🇿" }, { pos: "FWD", name: "Adrian Kundell", nat: "🇨🇿" }
+    ],
+    "FC Kronenburg": [
+        { pos: "GK", name: "Filip Kunvar", nat: "🇩🇪" }, { pos: "RB", name: "Noel Kekdin", nat: "🇩🇪" }, { pos: "CB", name: "Viktor Kekvek", nat: "🇩🇪" }, { pos: "CB", name: "Leon Keklorn", nat: "🇩🇪" }, { pos: "LB", name: "Marko Kekvich", nat: "🇩🇪" }, { pos: "CDM", name: "Jan Kekdaro", nat: "🇦🇹" }, { pos: "CM", name: "Tobias Keksen", nat: "🇩🇪" }, { pos: "CAM", name: "Ruben Kekmir", nat: "🇩🇪" }, { pos: "RW", name: "Ivo Kekvane", nat: "🇩🇪" }, { pos: "LW", name: "Alen Kekkell", nat: "🇸🇮" }, { pos: "ST", name: "Deni Kekzic", nat: "🇩🇪" },
+        { pos: "GK", name: "Marek Kektov", nat: "🇩🇪" }, { pos: "DEF", name: "Oskar Kekren", nat: "🇩🇪" }, { pos: "DEF", name: "Elias Kekdell", nat: "🇩🇪" }, { pos: "MID", name: "Robin Kekvar", nat: "🇩🇪" }, { pos: "MID", name: "Miro Kisdin", nat: "🇩🇪" }, { pos: "FWD", name: "Damir Kisvek", nat: "🇩🇪" }, { pos: "FWD", name: "Karlo Kislorn", nat: "🇩🇪" }
+    ],
+    "NK Triglav": [
+        { pos: "GK", name: "Andrej Kisvich", nat: "🇸🇮" }, { pos: "RB", name: "Petar Kisdaro", nat: "🇸🇮" }, { pos: "CB", name: "Loris Kissen", nat: "🇸🇮" }, { pos: "CB", name: "Stefan Kismir", nat: "🇸🇮" }, { pos: "LB", name: "Gregor Kisvane", nat: "🇸🇮" }, { pos: "CDM", name: "Matis Kiskell", nat: "🇸🇮" }, { pos: "CM", name: "Joris Kiszic", nat: "🇭🇷" }, { pos: "CAM", name: "Tilen Kistov", nat: "🇸🇮" }, { pos: "RW", name: "Bruno Kisren", nat: "🇸🇮" }, { pos: "LW", name: "Rafael Kisdell", nat: "🇸🇮" }, { pos: "ST", name: "Elian Kisvar", nat: "🇷🇸" },
+        { pos: "GK", name: "Aren Kordin", nat: "🇸🇮" }, { pos: "DEF", name: "Milan Korvek", nat: "🇸🇮" }, { pos: "DEF", name: "Tomas Korlorn", nat: "🇸🇮" }, { pos: "MID", name: "Niko Korvich", nat: "🇸🇮" }, { pos: "MID", name: "Dario Kordaro", nat: "🇸🇮" }, { pos: "FWD", name: "Lukas Korsen", nat: "🇸🇮" }, { pos: "FWD", name: "Mateo Kormir", nat: "🇸🇮" }
+    ],
+    "Slavia Hradec": [
+        { pos: "GK", name: "Bastian Korvane", nat: "🇨🇿" }, { pos: "RB", name: "Emil Korkell", nat: "🇨🇿" }, { pos: "CB", name: "Sandro Korzic", nat: "🇨🇿" }, { pos: "CB", name: "Adrian Kortov", nat: "🇨🇿" }, { pos: "LB", name: "Filip Korren", nat: "🇨🇿" }, { pos: "CDM", name: "Noel Kordell", nat: "🇨🇿" }, { pos: "CM", name: "Viktor Korvar", nat: "🇨🇿" }, { pos: "CAM", name: "Leon Kavdin", nat: "🇸🇰" }, { pos: "RW", name: "Marko Kavvek", nat: "🇨🇿" }, { pos: "LW", name: "Jan Kavlorn", nat: "🇨🇿" }, { pos: "ST", name: "Tobias Kavvich", nat: "🇳🇱" },
+        { pos: "GK", name: "Ruben Kavdaro", nat: "🇨🇿" }, { pos: "DEF", name: "Ivo Kavsen", nat: "🇨🇿" }, { pos: "DEF", name: "Alen Kavmir", nat: "🇨🇿" }, { pos: "MID", name: "Deni Kavvane", nat: "🇨🇿" }, { pos: "MID", name: "Marek Kavkell", nat: "🇨🇿" }, { pos: "FWD", name: "Oskar Kavzic", nat: "🇨🇿" }, { pos: "FWD", name: "Elias Kavtov", nat: "🇨🇿" }
+    ],
+    "FC Drava": [
+        { pos: "GK", name: "Robin Kavren", nat: "🇸🇮" }, { pos: "RB", name: "Miro Kavdell", nat: "🇸🇮" }, { pos: "CB", name: "Damir Kavvar", nat: "🇸🇮" }, { pos: "CB", name: "Karlo Kendin", nat: "🇸🇮" }, { pos: "LB", name: "Andrej Kenvek", nat: "🇸🇮" }, { pos: "CDM", name: "Petar Kenlorn", nat: "🇸🇮" }, { pos: "CM", name: "Loris Kenvich", nat: "🇭🇷" }, { pos: "CAM", name: "Stefan Kendaro", nat: "🇸🇮" }, { pos: "RW", name: "Gregor Kensen", nat: "🇸🇮" }, { pos: "LW", name: "Matis Kenmir", nat: "🇸🇮" }, { pos: "ST", name: "Joris Kenvane", nat: "🇭🇺" },
+        { pos: "GK", name: "Tilen Kenkell", nat: "🇸🇮" }, { pos: "DEF", name: "Bruno Kenzic", nat: "🇸🇮" }, { pos: "DEF", name: "Rafael Kentov", nat: "🇸🇮" }, { pos: "MID", name: "Elian Kenren", nat: "🇸🇮" }, { pos: "MID", name: "Aren Kendell", nat: "🇸🇮" }, { pos: "FWD", name: "Milan Kenvar", nat: "🇸🇮" }, { pos: "FWD", name: "Tomas Kikdin", nat: "🇸🇮" }
+    ],
+    "Kosice Dynamo": [
+        { pos: "GK", name: "Niko Kikvek", nat: "🇸🇰" }, { pos: "RB", name: "Dario Kiklorn", nat: "🇸🇰" }, { pos: "CB", name: "Lukas Kikvich", nat: "🇸🇰" }, { pos: "CB", name: "Mateo Kikdaro", nat: "🇭🇺" }, { pos: "LB", name: "Bastian Kiksen", nat: "🇸🇰" }, { pos: "CDM", name: "Emil Kikmir", nat: "🇸🇰" }, { pos: "CM", name: "Sandro Kikvane", nat: "🇸🇰" }, { pos: "CAM", name: "Adrian Kikkell", nat: "🇸🇰" }, { pos: "RW", name: "Filip Kikzic", nat: "🇸🇰" }, { pos: "LW", name: "Noel Kiktov", nat: "🇸🇰" }, { pos: "ST", name: "Viktor Kikren", nat: "🇨🇿" },
+        { pos: "GK", name: "Leon Kikdell", nat: "🇸🇰" }, { pos: "DEF", name: "Marko Kikvar", nat: "🇸🇰" }, { pos: "DEF", name: "Jan Kaldin", nat: "🇸🇰" }, { pos: "MID", name: "Tobias Kalvek", nat: "🇸🇰" }, { pos: "MID", name: "Ruben Kallorn", nat: "🇸🇰" }, { pos: "FWD", name: "Ivo Kalvich", nat: "🇸🇰" }, { pos: "FWD", name: "Alen Kaldaro", nat: "🇸🇰" }
+    ],
+    "SV Rheinwald": [
+        { pos: "GK", name: "Deni Kalsen", nat: "🇩🇪" }, { pos: "RB", name: "Marek Kalmir", nat: "🇩🇪" }, { pos: "CB", name: "Oskar Kalvane", nat: "🇩🇪" }, { pos: "CB", name: "Elias Kalkell", nat: "🇩🇪" }, { pos: "LB", name: "Robin Kalzic", nat: "🇩🇪" }, { pos: "CDM", name: "Miro Kaltov", nat: "🇦🇹" }, { pos: "CM", name: "Damir Kalren", nat: "🇩🇪" }, { pos: "CAM", name: "Karlo Kaldell", nat: "🇳🇱" }, { pos: "RW", name: "Andrej Kalvar", nat: "🇩🇪" }, { pos: "LW", name: "Petar Kumdin", nat: "🇩🇪" }, { pos: "ST", name: "Loris Kumvek", nat: "🇩🇪" },
+        { pos: "GK", name: "Stefan Kumlorn", nat: "🇩🇪" }, { pos: "DEF", name: "Gregor Kumvich", nat: "🇩🇪" }, { pos: "DEF", name: "Matis Kumdaro", nat: "🇩🇪" }, { pos: "MID", name: "Joris Kumsen", nat: "🇩🇪" }, { pos: "MID", name: "Tilen Kummir", nat: "🇩🇪" }, { pos: "FWD", name: "Bruno Kumvane", nat: "🇩🇪" }, { pos: "FWD", name: "Rafael Kumkell", nat: "🇩🇪" }
+    ],
+    "Pecs Vihar": [
+        { pos: "GK", name: "Elian Kumzic", nat: "🇭🇺" }, { pos: "RB", name: "Aren Kumtov", nat: "🇭🇺" }, { pos: "CB", name: "Milan Kumren", nat: "🇭🇺" }, { pos: "CB", name: "Tomas Kumdell", nat: "🇭🇺" }, { pos: "LB", name: "Niko Kumvar", nat: "🇭🇺" }, { pos: "CDM", name: "Dario Kesdin", nat: "🇭🇺" }, { pos: "CM", name: "Lukas Kesvek", nat: "🇭🇷" }, { pos: "CAM", name: "Mateo Keslorn", nat: "🇭🇺" }, { pos: "RW", name: "Bastian Kesvich", nat: "🇭🇺" }, { pos: "LW", name: "Emil Kesdaro", nat: "🇭🇺" }, { pos: "ST", name: "Sandro Kessen", nat: "🇷🇸" },
+        { pos: "GK", name: "Adrian Kesmir", nat: "🇭🇺" }, { pos: "DEF", name: "Filip Kesvane", nat: "🇭🇺" }, { pos: "DEF", name: "Noel Keskell", nat: "🇭🇺" }, { pos: "MID", name: "Viktor Keszic", nat: "🇭🇺" }, { pos: "MID", name: "Leon Kestov", nat: "🇭🇺" }, { pos: "FWD", name: "Marko Kesren", nat: "🇭🇺" }, { pos: "FWD", name: "Jan Kesdell", nat: "🇭🇺" }
+    ],
+    "Rhein Lions": [
+        { pos: "GK", name: "Tobias Kesvar", nat: "🇱🇮" }, { pos: "RB", name: "Ruben Kyrdin", nat: "🇱🇮" }, { pos: "CB", name: "Ivo Kyrvek", nat: "🇱🇮" }, { pos: "CB", name: "Alen Kyrlorn", nat: "🇱🇮" }, { pos: "LB", name: "Deni Kyrvich", nat: "🇱🇮" }, { pos: "CDM", name: "Marek Kyrdaro", nat: "🇨🇭" }, { pos: "CM", name: "Oskar Kyrsen", nat: "🇱🇮" }, { pos: "CAM", name: "Elias Kyrmir", nat: "🇱🇮" }, { pos: "RW", name: "Robin Kyrvane", nat: "🇱🇮" }, { pos: "LW", name: "Miro Kyrkell", nat: "🇫🇷" }, { pos: "ST", name: "Damir Kyrzic", nat: "🇱🇮" },
+        { pos: "GK", name: "Karlo Kyrtov", nat: "🇱🇮" }, { pos: "DEF", name: "Andrej Kyrren", nat: "🇱🇮" }, { pos: "DEF", name: "Petar Kyrdell", nat: "🇱🇮" }, { pos: "MID", name: "Loris Kyrvar", nat: "🇱🇮" }, { pos: "MID", name: "Stefan Dardin", nat: "🇱🇮" }, { pos: "FWD", name: "Gregor Darvek", nat: "🇱🇮" }, { pos: "FWD", name: "Matis Darlorn", nat: "🇱🇮" }
+    ],
+    "FC Alpenstern": [
+        { pos: "GK", name: "Joris Darvich", nat: "🇱🇮" }, { pos: "RB", name: "Tilen Dardaro", nat: "🇱🇮" }, { pos: "CB", name: "Bruno Darsen", nat: "🇱🇮" }, { pos: "CB", name: "Rafael Darmir", nat: "🇱🇮" }, { pos: "LB", name: "Elian Darvane", nat: "🇱🇮" }, { pos: "CDM", name: "Aren Darkell", nat: "🇨🇭" }, { pos: "CM", name: "Milan Darzic", nat: "🇱🇮" }, { pos: "CAM", name: "Tomas Dartov", nat: "🇱🇮" }, { pos: "RW", name: "Niko Darren", nat: "🇱🇮" }, { pos: "LW", name: "Dario Dardell", nat: "🇩🇪" }, { pos: "ST", name: "Lukas Darvar", nat: "🇱🇮" },
+        { pos: "GK", name: "Mateo Deldin", nat: "🇱🇮" }, { pos: "DEF", name: "Bastian Delvek", nat: "🇱🇮" }, { pos: "DEF", name: "Emil Dellorn", nat: "🇱🇮" }, { pos: "MID", name: "Sandro Delvich", nat: "🇱🇮" }, { pos: "MID", name: "Adrian Deldaro", nat: "🇱🇮" }, { pos: "FWD", name: "Filip Delsen", nat: "🇱🇮" }, { pos: "FWD", name: "Noel Delmir", nat: "🇱🇮" }
+    ],
+    "FC Tatran": [
+        { pos: "GK", name: "Viktor Delvane", nat: "🇸🇰" }, { pos: "RB", name: "Leon Delkell", nat: "🇸🇰" }, { pos: "CB", name: "Marko Delzic", nat: "🇸🇰" }, { pos: "CB", name: "Jan Deltov", nat: "🇸🇰" }, { pos: "LB", name: "Tobias Delren", nat: "🇸🇰" }, { pos: "CDM", name: "Ruben Deldell", nat: "🇸🇰" }, { pos: "CM", name: "Ivo Delvar", nat: "🇭🇺" }, { pos: "CAM", name: "Alen Dovdin", nat: "🇸🇰" }, { pos: "RW", name: "Deni Dovvek", nat: "🇸🇰" }, { pos: "LW", name: "Marek Dovlorn", nat: "🇸🇰" }, { pos: "ST", name: "Oskar Dovvich", nat: "🇵🇱" },
+        { pos: "GK", name: "Elias Dovdaro", nat: "🇸🇰" }, { pos: "DEF", name: "Robin Dovsen", nat: "🇸🇰" }, { pos: "DEF", name: "Miro Dovmir", nat: "🇸🇰" }, { pos: "MID", name: "Damir Dovvane", nat: "🇸🇰" }, { pos: "MID", name: "Karlo Dovkell", nat: "🇸🇰" }, { pos: "FWD", name: "Andrej Dovzic", nat: "🇸🇰" }, { pos: "FWD", name: "Petar Dovtov", nat: "🇸🇰" }
+    ],
+    "Budapest Korona": [
+        { pos: "GK", name: "Loris Dovren", nat: "🇭🇺" }, { pos: "RB", name: "Stefan Dovdell", nat: "🇭🇺" }, { pos: "CB", name: "Gregor Dovvar", nat: "🇭🇺" }, { pos: "CB", name: "Matis Dundin", nat: "🇭🇺" }, { pos: "LB", name: "Joris Dunvek", nat: "🇭🇺" }, { pos: "CDM", name: "Tilen Dunlorn", nat: "🇭🇺" }, { pos: "CM", name: "Bruno Dunvich", nat: "🇭🇷" }, { pos: "CAM", name: "Rafael Dundaro", nat: "🇭🇺" }, { pos: "RW", name: "Elian Dunsen", nat: "🇭🇺" }, { pos: "LW", name: "Aren Dunmir", nat: "🇭🇺" }, { pos: "ST", name: "Milan Dunvane", nat: "🇧🇷" },
+        { pos: "GK", name: "Tomas Dunkell", nat: "🇭🇺" }, { pos: "DEF", name: "Niko Dunzic", nat: "🇭🇺" }, { pos: "DEF", name: "Dario Duntov", nat: "🇭🇺" }, { pos: "MID", name: "Lukas Dunren", nat: "🇭🇺" }, { pos: "MID", name: "Mateo Dundell", nat: "🇭🇺" }, { pos: "FWD", name: "Bastian Dunvar", nat: "🇭🇺" }, { pos: "FWD", name: "Emil Dekdin", nat: "🇭🇺" }
+    ],
+    "Vienna Adler": [
+        { pos: "GK", name: "Sandro Dekvek", nat: "🇦🇹" }, { pos: "RB", name: "Adrian Deklorn", nat: "🇦🇹" }, { pos: "CB", name: "Filip Dekvich", nat: "🇦🇹" }, { pos: "CB", name: "Noel Dekdaro", nat: "🇦🇹" }, { pos: "LB", name: "Viktor Deksen", nat: "🇦🇹" }, { pos: "CDM", name: "Leon Dekmir", nat: "🇦🇹" }, { pos: "CM", name: "Marko Dekvane", nat: "🇦🇹" }, { pos: "CAM", name: "Jan Dekkell", nat: "🇩🇪" }, { pos: "RW", name: "Tobias Dekzic", nat: "🇦🇹" }, { pos: "LW", name: "Ruben Dektov", nat: "🇦🇹" }, { pos: "ST", name: "Ivo Dekren", nat: "🇷🇸" },
+        { pos: "GK", name: "Alen Dekdell", nat: "🇦🇹" }, { pos: "DEF", name: "Deni Dekvar", nat: "🇦🇹" }, { pos: "DEF", name: "Marek Disdin", nat: "🇦🇹" }, { pos: "MID", name: "Oskar Disvek", nat: "🇦🇹" }, { pos: "MID", name: "Elias Dislorn", nat: "🇦🇹" }, { pos: "FWD", name: "Robin Disvich", nat: "🇦🇹" }, { pos: "FWD", name: "Miro Disdaro", nat: "🇦🇹" }
+    ],
+    "SV Eisenwald": [
+        { pos: "GK", name: "Damir Dissen", nat: "🇦🇹" }, { pos: "RB", name: "Karlo Dismir", nat: "🇦🇹" }, { pos: "CB", name: "Andrej Disvane", nat: "🇦🇹" }, { pos: "CB", name: "Petar Diskell", nat: "🇦🇹" }, { pos: "LB", name: "Loris Diszic", nat: "🇦🇹" }, { pos: "CDM", name: "Stefan Distov", nat: "🇦🇹" }, { pos: "CM", name: "Gregor Disren", nat: "🇦🇹" }, { pos: "CAM", name: "Matis Disdell", nat: "🇦🇹" }, { pos: "RW", name: "Joris Disvar", nat: "🇦🇹" }, { pos: "LW", name: "Tilen Dordin", nat: "🇦🇹" }, { pos: "ST", name: "Bruno Dorvek", nat: "🇨🇿" },
+        { pos: "GK", name: "Rafael Dorlorn", nat: "🇦🇹" }, { pos: "DEF", name: "Elian Dorvich", nat: "🇦🇹" }, { pos: "DEF", name: "Aren Dordaro", nat: "🇦🇹" }, { pos: "MID", name: "Milan Dorsen", nat: "🇦🇹" }, { pos: "MID", name: "Tomas Dormir", nat: "🇦🇹" }, { pos: "FWD", name: "Niko Dorvane", nat: "🇦🇹" }, { pos: "FWD", name: "Dario Dorkell", nat: "🇦🇹" }
+    ],
+    "Debrecen Vasas": [
+        { pos: "GK", name: "Lukas Dorzic", nat: "🇭🇺" }, { pos: "RB", name: "Mateo Dortov", nat: "🇭🇺" }, { pos: "CB", name: "Bastian Dorren", nat: "🇭🇺" }, { pos: "CB", name: "Emil Dordell", nat: "🇭🇺" }, { pos: "LB", name: "Sandro Dorvar", nat: "🇭🇺" }, { pos: "CDM", name: "Adrian Davdin", nat: "🇭🇺" }, { pos: "CM", name: "Filip Davvek", nat: "🇭🇺" }, { pos: "CAM", name: "Noel Davlorn", nat: "🇭🇺" }, { pos: "RW", name: "Viktor Davvich", nat: "🇭🇺" }, { pos: "LW", name: "Leon Davdaro", nat: "🇭🇺" }, { pos: "ST", name: "Marko Davsen", nat: "🇸🇰" },
+        { pos: "GK", name: "Jan Davmir", nat: "🇭🇺" }, { pos: "DEF", name: "Tobias Davvane", nat: "🇭🇺" }, { pos: "DEF", name: "Ruben Davkell", nat: "🇭🇺" }, { pos: "MID", name: "Ivo Davzic", nat: "🇭🇺" }, { pos: "MID", name: "Alen Davtov", nat: "🇭🇺" }, { pos: "FWD", name: "Deni Davren", nat: "🇭🇺" }, { pos: "FWD", name: "Marek Davdell", nat: "🇭🇺" }
+    ],
+    "Gornik Bialystok": [
+        { pos: "GK", name: "Oskar Davvar", nat: "🇵🇱" }, { pos: "RB", name: "Elias Dendin", nat: "🇵🇱" }, { pos: "CB", name: "Robin Denvek", nat: "🇺🇦" }, { pos: "CB", name: "Miro Denlorn", nat: "🇵🇱" }, { pos: "LB", name: "Damir Denvich", nat: "🇵🇱" }, { pos: "CDM", name: "Karlo Dendaro", nat: "🇵🇱" }, { pos: "CM", name: "Andrej Densen", nat: "🇵🇱" }, { pos: "CAM", name: "Petar Denmir", nat: "🇵🇱" }, { pos: "RW", name: "Loris Denvane", nat: "🇵🇱" }, { pos: "LW", name: "Stefan Denkell", nat: "🇵🇱" }, { pos: "ST", name: "Gregor Denzic", nat: "🇧🇷" },
+        { pos: "GK", name: "Matis Dentov", nat: "🇵🇱" }, { pos: "DEF", name: "Joris Denren", nat: "🇵🇱" }, { pos: "DEF", name: "Tilen Dendell", nat: "🇵🇱" }, { pos: "MID", name: "Bruno Denvar", nat: "🇵🇱" }, { pos: "MID", name: "Rafael Dikdin", nat: "🇵🇱" }, { pos: "FWD", name: "Elian Dikvek", nat: "🇵🇱" }, { pos: "FWD", name: "Aren Diklorn", nat: "🇵🇱" }
+    ],
+    "FC Danubia": [
+        { pos: "GK", name: "Milan Dikvich", nat: "🇭🇺" }, { pos: "RB", name: "Tomas Dikdaro", nat: "🇭🇺" }, { pos: "CB", name: "Niko Diksen", nat: "🇭🇺" }, { pos: "CB", name: "Dario Dikmir", nat: "🇭🇺" }, { pos: "LB", name: "Lukas Dikvane", nat: "🇭🇺" }, { pos: "CDM", name: "Mateo Dikkell", nat: "🇭🇺" }, { pos: "CM", name: "Bastian Dikzic", nat: "🇸🇰" }, { pos: "CAM", name: "Emil Diktov", nat: "🇭🇺" }, { pos: "RW", name: "Sandro Dikren", nat: "🇭🇺" }, { pos: "LW", name: "Adrian Dikdell", nat: "🇭🇺" }, { pos: "ST", name: "Filip Dikvar", nat: "🇷🇸" },
+        { pos: "GK", name: "Noel Daldin", nat: "🇭🇺" }, { pos: "DEF", name: "Viktor Dalvek", nat: "🇭🇺" }, { pos: "DEF", name: "Leon Dallorn", nat: "🇭🇺" }, { pos: "MID", name: "Marko Dalvich", nat: "🇭🇺" }, { pos: "MID", name: "Jan Daldaro", nat: "🇭🇺" }, { pos: "FWD", name: "Tobias Dalsen", nat: "🇭🇺" }, { pos: "FWD", name: "Ruben Dalmir", nat: "🇭🇺" }
+    ],
+    "Warsaw Legion": [
+        { pos: "GK", name: "Ivo Dalvane", nat: "🇵🇱" }, { pos: "RB", name: "Alen Dalkell", nat: "🇵🇱" }, { pos: "CB", name: "Deni Dalzic", nat: "🇵🇱" }, { pos: "CB", name: "Marek Daltov", nat: "🇵🇱" }, { pos: "LB", name: "Oskar Dalren", nat: "🇵🇱" }, { pos: "CDM", name: "Elias Daldell", nat: "🇨🇿" }, { pos: "CM", name: "Robin Dalvar", nat: "🇵🇱" }, { pos: "CAM", name: "Miro Dumdin", nat: "🇵🇱" }, { pos: "RW", name: "Damir Dumvek", nat: "🇵🇱" }, { pos: "LW", name: "Karlo Dumlorn", nat: "🇵🇱" }, { pos: "ST", name: "Andrej Dumvich", nat: "🇦🇷" },
+        { pos: "GK", name: "Petar Dumdaro", nat: "🇵🇱" }, { pos: "DEF", name: "Loris Dumsen", nat: "🇵🇱" }, { pos: "DEF", name: "Stefan Dummir", nat: "🇵🇱" }, { pos: "MID", name: "Gregor Dumvane", nat: "🇵🇱" }, { pos: "MID", name: "Matis Dumkell", nat: "🇵🇱" }, { pos: "FWD", name: "Joris Dumzic", nat: "🇵🇱" }, { pos: "FWD", name: "Tilen Dumtov", nat: "🇵🇱" }
+    ],
+    "FC Wislania": [
+        { pos: "GK", name: "Bruno Dumren", nat: "🇵🇱" }, { pos: "RB", name: "Rafael Dumdell", nat: "🇵🇱" }, { pos: "CB", name: "Elian Dumvar", nat: "🇩🇪" }, { pos: "CB", name: "Aren Desdin", nat: "🇵🇱" }, { pos: "LB", name: "Milan Desvek", nat: "🇵🇱" }, { pos: "CDM", name: "Tomas Deslorn", nat: "🇵🇱" }, { pos: "CM", name: "Niko Desvich", nat: "🇵🇱" }, { pos: "CAM", name: "Dario Desdaro", nat: "🇵🇱" }, { pos: "RW", name: "Lukas Dessen", nat: "🇵🇱" }, { pos: "LW", name: "Mateo Desmir", nat: "🇵🇱" }, { pos: "ST", name: "Bastian Desvane", nat: "🇳🇬" },
+        { pos: "GK", name: "Emil Deskell", nat: "🇵🇱" }, { pos: "DEF", name: "Sandro Deszic", nat: "🇵🇱" }, { pos: "DEF", name: "Adrian Destov", nat: "🇵🇱" }, { pos: "MID", name: "Filip Desren", nat: "🇵🇱" }, { pos: "MID", name: "Noel Desdell", nat: "🇵🇱" }, { pos: "FWD", name: "Viktor Desvar", nat: "🇵🇱" }, { pos: "FWD", name: "Leon Dyrdin", nat: "🇵🇱" }
+    ]
+};
 
 let activeStatCategory = 'goals';
 let homeSig = '';
@@ -1169,23 +1322,6 @@ function hashString(str) {
     return Math.abs(hash);
 }
 
-// --- FLAGS & CRESTS ---
-const FLAG_SVG = {
-  "🇦🇹": ["Austria", '<path fill="#ED2939" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/>'],
-  "🇨🇿": ["Czechia", '<path fill="#fff" d="M0 0h30v10H0z"/><path fill="#D7141A" d="M0 10h30v10H0z"/><path fill="#11457E" d="M0 0l15 10L0 20z"/>'],
-  "🇩🇪": ["Germany", '<path d="M0 0h30v6.67H0z"/><path fill="#D00" d="M0 6.67h30v6.66H0z"/><path fill="#FFCE00" d="M0 13.33h30V20H0z"/>'],
-  "🇭🇺": ["Hungary", '<path fill="#CE2939" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#477050" d="M0 13.33h30V20H0z"/>'],
-  "🇱🇮": ["Liechtenstein", '<path fill="#002B7F" d="M0 0h30v10H0z"/><path fill="#CE1126" d="M0 10h30v10H0z"/><circle cx="7" cy="5" r="2.2" fill="#FFD83D"/>'],
-  "🇵🇱": ["Poland", '<path fill="#fff" d="M0 0h30v10H0z"/><path fill="#DC143C" d="M0 10h30v10H0z"/>'],
-  "🇸🇰": ["Slovakia", '<path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#0B4EA2" d="M0 6.67h30v6.66H0z"/><path fill="#EE1C25" d="M0 13.33h30V20H0z"/><path fill="#EE1C25" stroke="#fff" stroke-width=".7" d="M6 4.5h7v5.2c0 2.4-3.5 3.6-3.5 3.6S6 12.1 6 9.7z"/>'],
-  "🇸🇮": ["Slovenia", '<path fill="#fff" d="M0 0h30v6.67H0z"/><path fill="#005DA4" d="M0 6.67h30v6.66H0z"/><path fill="#ED1C24" d="M0 13.33h30V20H0z"/><path fill="#005DA4" stroke="#fff" stroke-width=".6" d="M5 3.5h6v4.5c0 2-3 3-3 3S5 10 5 8z"/>'],
-  "🇨🇭": ["Switzerland", '<path fill="#D52B1E" d="M0 0h30v20H0z"/><path fill="#fff" d="M13 4h4v4h4v4h-4v4h-4v-4H9V8h4z"/>'],
-  "🇪🇸": ["Spain", '<path fill="#AA151B" d="M0 0h30v20H0z"/><path fill="#F1BF00" d="M0 5h30v10H0z"/>'],
-  "🇫🇷": ["France", '<path fill="#002395" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#ED2939" d="M20 0h10v20H20z"/>'],
-  "🇷🇸": ["Serbia", '<path fill="#C6363C" d="M0 0h30v6.67H0z"/><path fill="#0C4076" d="M0 6.67h30v6.66H0z"/><path fill="#fff" d="M0 13.33h30V20H0z"/><path fill="#C6363C" stroke="#fff" stroke-width=".5" d="M5 4h6v5c0 2-3 3-3 3S5 11 5 9z"/>'],
-  "🇵🇹": ["Portugal", '<path fill="#046A38" d="M0 0h12v20H0z"/><path fill="#DA291C" d="M12 0h18v20H12z"/><circle cx="12" cy="10" r="4" fill="#FFE900" stroke="#fff" stroke-width=".5"/>'],
-  "🇬🇷": ["Greece", '<path fill="#0D5EAF" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 2.22h30v2.22H0zM0 6.67h30v2.22H0zM0 11.11h30v2.22H0zM0 15.55h30v2.22H0z"/><path fill="#0D5EAF" d="M0 0h12v10H0z"/><path fill="#fff" d="M4 0h4v10H4zM0 3h12v4H0z"/>']
-};
 function flagHtml(emoji) {
   const f = FLAG_SVG[emoji];
   if (!f) return `<span style="font-size:15px">${emoji}</span>`;
@@ -1201,80 +1337,44 @@ function crest(name, size = '') {
 }
 
 const BASE_CLUBS = [
-  { flag:"🇨🇿", country:"Czechia",       name:"FK Vltava Praha",     w:8, d:2, l:0, gf:28, ga:12 },
-  { flag:"🇸🇮", country:"Slovenia",      name:"Maribor Crown",       w:8, d:1, l:1, gf:22, ga:11 },
-  { flag:"🇸🇮", country:"Slovenia",      name:"Ljubljana Vihor",     w:7, d:2, l:1, gf:23, ga:9 },
-  { flag:"🇨🇿", country:"Czechia",       name:"Brno Viktoria",       w:7, d:2, l:1, gf:27, ga:14 },
-  { flag:"🇩🇪", country:"Germany",       name:"Dresden Adler",       w:7, d:1, l:2, gf:34, ga:14 },
-  { flag:"🇵🇱", country:"Poland",        name:"KS Krakovia",         w:7, d:1, l:2, gf:31, ga:14 },
-  { flag:"🇨🇭", country:"Switzerland",   name:"Matterhorn FC",       w:6, d:1, l:3, gf:22, ga:18 },
-  { flag:"🇸🇰", country:"Slovakia",      name:"Bratislava Falcons",  w:5, d:3, l:2, gf:17, ga:14 },
-  { flag:"🇱🇮", country:"Liechtenstein", name:"FC Vaduzberg",        w:6, d:0, l:4, gf:22, ga:20 },
-  { flag:"🇸🇰", country:"Slovakia",      name:"MSK Dunaj",           w:5, d:2, l:3, gf:22, ga:15 },
-  { flag:"🇦🇹", country:"Austria",       name:"Grazer Sturmfeld",    w:4, d:5, l:1, gf:19, ga:12 },
-  { flag:"🇩🇪", country:"Germany",       name:"VfB Eisenstadt",      w:5, d:2, l:3, gf:17, ga:13 },
-  { flag:"🇦🇹", country:"Austria",       name:"FC Alpenbruck",       w:5, d:1, l:4, gf:23, ga:21 },
-  { flag:"🇨🇿", country:"Czechia",       name:"FC Moravsky",         w:5, d:0, l:5, gf:17, ga:13 },
-  { flag:"🇩🇪", country:"Germany",       name:"FC Kronenburg",       w:5, d:0, l:5, gf:14, ga:17 },
-  { flag:"🇸🇮", country:"Slovenia",      name:"NK Triglav",          w:4, d:2, l:4, gf:22, ga:18 },
-  { flag:"🇨🇿", country:"Czechia",       name:"Slavia Hradec",       w:4, d:2, l:4, gf:14, ga:11 },
-  { flag:"🇸🇮", country:"Slovenia",      name:"FC Drava",            w:4, d:2, l:4, gf:24, ga:22 },
-  { flag:"🇸🇰", country:"Slovakia",      name:"Kosice Dynamo",       w:4, d:1, l:5, gf:9, ga:15 },
-  { flag:"🇩🇪", country:"Germany",       name:"SV Rheinwald",        w:2, d:6, l:2, gf:13, ga:12 },
-  { flag:"🇭🇺", country:"Hungary",       name:"Pecs Vihar",          w:3, d:3, l:4, gf:10, ga:16 },
-  { flag:"🇱🇮", country:"Liechtenstein", name:"Rhein Lions",         w:3, d:2, l:5, gf:14, ga:21 },
-  { flag:"🇱🇮", country:"Liechtenstein", name:"FC Alpenstern",       w:2, d:4, l:4, gf:11, ga:13 },
-  { flag:"🇸🇰", country:"Slovakia",      name:"FC Tatran",           w:3, d:1, l:6, gf:16, ga:23 },
-  { flag:"🇭🇺", country:"Hungary",       name:"Budapest Korona",     w:2, d:4, l:4, gf:11, ga:18 },
-  { flag:"🇦🇹", country:"Austria",       name:"Vienna Adler",        w:2, d:1, l:7, gf:6, ga:14 },
-  { flag:"🇦🇹", country:"Austria",       name:"SV Eisenwald",        w:2, d:1, l:7, gf:8, ga:21 },
-  { flag:"🇭🇺", country:"Hungary",       name:"Debrecen Vasas",      w:1, d:3, l:6, gf:8, ga:16 },
-  { flag:"🇵🇱", country:"Poland",        name:"Gornik Bialystok",    w:1, d:3, l:6, gf:10, ga:22 },
-  { flag:"🇭🇺", country:"Hungary",       name:"FC Danubia",          w:1, d:1, l:8, gf:6, ga:23 },
-  { flag:"🇵🇱", country:"Poland",        name:"Warsaw Legion",       w:1, d:1, l:8, gf:6, ga:23 },
-  { flag:"🇵🇱", country:"Poland",        name:"FC Wislania",         w:1, d:0, l:9, gf:7, ga:28 }
+  { flag:"🇨🇿", country:"Czechia",       name: "Marko Dyrvek",     w:8, d:2, l:0, gf:28, ga:12 },
+  { flag:"🇸🇮", country:"Slovenia",      name: "Jan Dyrlorn",       w:8, d:1, l:1, gf:22, ga:11 },
+  { flag:"🇸🇮", country:"Slovenia",      name: "Tobias Dyrvich",     w:7, d:2, l:1, gf:23, ga:9 },
+  { flag:"🇨🇿", country:"Czechia",       name: "Ruben Dyrdaro",       w:7, d:2, l:1, gf:27, ga:14 },
+  { flag:"🇩🇪", country:"Germany",       name: "Ivo Dyrsen",       w:7, d:1, l:2, gf:34, ga:14 },
+  { flag:"🇵🇱", country:"Poland",        name: "Alen Dyrmir",         w:7, d:1, l:2, gf:31, ga:14 },
+  { flag:"🇨🇭", country:"Switzerland",   name: "Deni Dyrvane",       w:6, d:1, l:3, gf:22, ga:18 },
+  { flag:"🇸🇰", country:"Slovakia",      name: "Marek Dyrkell",  w:5, d:3, l:2, gf:17, ga:14 },
+  { flag:"🇱🇮", country:"Liechtenstein", name: "Oskar Dyrzic",        w:6, d:0, l:4, gf:22, ga:20 },
+  { flag:"🇸🇰", country:"Slovakia",      name: "Elias Dyrtov",           w:5, d:2, l:3, gf:22, ga:15 },
+  { flag:"🇦🇹", country:"Austria",       name: "Robin Dyrren",    w:4, d:5, l:1, gf:19, ga:12 },
+  { flag:"🇩🇪", country:"Germany",       name: "Miro Dyrdell",      w:5, d:2, l:3, gf:17, ga:13 },
+  { flag:"🇦🇹", country:"Austria",       name: "Damir Dyrvar",       w:5, d:1, l:4, gf:23, ga:21 },
+  { flag:"🇨🇿", country:"Czechia",       name: "Karlo Mardin",         w:5, d:0, l:5, gf:17, ga:13 },
+  { flag:"🇩🇪", country:"Germany",       name: "Andrej Marvek",       w:5, d:0, l:5, gf:14, ga:17 },
+  { flag:"🇸🇮", country:"Slovenia",      name: "Petar Marlorn",          w:4, d:2, l:4, gf:22, ga:18 },
+  { flag:"🇨🇿", country:"Czechia",       name: "Loris Marvich",       w:4, d:2, l:4, gf:14, ga:11 },
+  { flag:"🇸🇮", country:"Slovenia",      name: "Stefan Mardaro",            w:4, d:2, l:4, gf:24, ga:22 },
+  { flag:"🇸🇰", country:"Slovakia",      name: "Gregor Marsen",       w:4, d:1, l:5, gf:9, ga:15 },
+  { flag:"🇩🇪", country:"Germany",       name: "Matis Marmir",        w:2, d:6, l:2, gf:13, ga:12 },
+  { flag:"🇭🇺", country:"Hungary",       name: "Joris Marvane",          w:3, d:3, l:4, gf:10, ga:16 },
+  { flag:"🇱🇮", country:"Liechtenstein", name: "Tilen Markell",         w:3, d:2, l:5, gf:14, ga:21 },
+  { flag:"🇱🇮", country:"Liechtenstein", name: "Bruno Marzic",       w:2, d:4, l:4, gf:11, ga:13 },
+  { flag:"🇸🇰", country:"Slovakia",      name: "Rafael Martov",           w:3, d:1, l:6, gf:16, ga:23 },
+  { flag:"🇭🇺", country:"Hungary",       name: "Elian Marren",     w:2, d:4, l:4, gf:11, ga:18 },
+  { flag:"🇦🇹", country:"Austria",       name: "Aren Mardell",        w:2, d:1, l:7, gf:6, ga:14 },
+  { flag:"🇦🇹", country:"Austria",       name: "Milan Marvar",        w:2, d:1, l:7, gf:8, ga:21 },
+  { flag:"🇭🇺", country:"Hungary",       name: "Tomas Meldin",      w:1, d:3, l:6, gf:8, ga:16 },
+  { flag:"🇵🇱", country:"Poland",        name: "Niko Melvek",    w:1, d:3, l:6, gf:10, ga:22 },
+  { flag:"🇭🇺", country:"Hungary",       name: "Dario Mellorn",          w:1, d:1, l:8, gf:6, ga:23 },
+  { flag:"🇵🇱", country:"Poland",        name: "Lukas Melvich",       w:1, d:1, l:8, gf:6, ga:23 },
+  { flag:"🇵🇱", country:"Poland",        name: "Mateo Meldaro",         w:1, d:0, l:9, gf:7, ga:28 }
 ];
-
-function generateSquad(teamName, teamCountry) {
-    if (teamName === 'Matterhorn FC') {
-        const squad = [...MATTERHORN_STARTING_XI];
-        const benchDist = ["GK", "DEF", "DEF", "MID", "MID", "FWD", "FWD"];
-        benchDist.forEach((pos, i) => {
-            const rng = mulberry32(hashString(teamName + "_bench_" + i));
-            let nat = teamCountry;
-            if (rng() > 0.5) nat = Object.keys(FLAG_SVG)[Math.floor(rng() * Object.keys(FLAG_SVG).length)];
-            const name = `${FIRST_NAMES[Math.floor(rng() * FIRST_NAMES.length)]} ${LAST_NAMES[Math.floor(rng() * LAST_NAMES.length)]}`;
-            squad.push({ name, nat, pos });
-        });
-        return squad;
-    }
-
-    const squad = [];
-    const posDist = ["GK", "DEF", "DEF", "DEF", "DEF", "MID", "MID", "MID", "FWD", "FWD", "FWD"];
-    posDist.forEach((pos, i) => {
-        const rng = mulberry32(hashString(teamName + "_start_" + i));
-        let nat = teamCountry;
-        if (rng() > 0.6) nat = Object.keys(FLAG_SVG)[Math.floor(rng() * Object.keys(FLAG_SVG).length)];
-        const name = `${FIRST_NAMES[Math.floor(rng() * FIRST_NAMES.length)]} ${LAST_NAMES[Math.floor(rng() * LAST_NAMES.length)]}`;
-        squad.push({ name, nat, pos });
-    });
-
-    const benchDist = ["GK", "DEF", "DEF", "MID", "MID", "FWD", "FWD"];
-    benchDist.forEach((pos, i) => {
-        const rng = mulberry32(hashString(teamName + "_bench_" + i));
-        let nat = teamCountry;
-        if (rng() > 0.5) nat = Object.keys(FLAG_SVG)[Math.floor(rng() * Object.keys(FLAG_SVG).length)];
-        const name = `${FIRST_NAMES[Math.floor(rng() * FIRST_NAMES.length)]} ${LAST_NAMES[Math.floor(rng() * LAST_NAMES.length)]}`;
-        squad.push({ name, nat, pos });
-    });
-
-    return squad;
-}
 
 // Generate ALL squads ONCE to ensure absolute consistency
 const ALL_SQUADS = {};
 BASE_CLUBS.forEach(club => {
-    ALL_SQUADS[club.name] = generateSquad(club.name, club.flag);
+    ALL_SQUADS[club.name] = BUILT_IN_SQUADS[club.name];
 });
 
 // Helper for delays
@@ -1313,7 +1413,9 @@ function parseSchedule(text) {
             let hours = parseInt(timeMatch[1], 10);
             if (timeMatch[3] === 'PM' && hours !== 12) hours += 12;
             if (timeMatch[3] === 'AM' && hours === 12) hours = 0;
-            const teamsMatch = line.match(/—\s*(.+?)\s*vs\s*(.+)/);
+            
+            // Strict regex requires spaces around "vs" to avoid splitting names like "Moravsky"
+            const teamsMatch = line.match(/—\s*(.+?)\s+vs\s+(.+)/);
             if (teamsMatch) {
                 const cleanName = str => str.replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/—/g, '').trim();
                 const home = cleanName(teamsMatch[1]);
@@ -1361,15 +1463,19 @@ function parseSchedule(text) {
                     return squad[idx] || { name: "Unknown" };
                 };
 
+                const determinePhase = (minute) => minute <= 45 + injuryTime1H ? '1H' : '2H';
+
                 // Normal Goals
                 for (let i = 0; i < homeGoals; i++) {
                     const goalRng = mulberry32(hashString(matchId + "_gh_" + i));
                     const scorer = getOutfieldPlayer(homeSquad, goalRng);
                     const minute = randInt(1, maxMinute);
+                    const phase = determinePhase(minute);
                     
                     if (goalRng() < 0.02) { // 2% chance offside
                         events.push({
                             minute,
+                            phase,
                             type: "goal_disallowed",
                             team: "home",
                             desc: `Goal disallowed! ${scorer.name} (${home}) is caught offside.`
@@ -1380,13 +1486,15 @@ function parseSchedule(text) {
                             const a = getOutfieldPlayer(homeSquad, goalRng);
                             if (a.name !== scorer.name) assister = a;
                         }
+                        const assistText = assister ? ` Assisted by ${assister.name}.` : '';
                         events.push({
                             minute,
+                            phase,
                             type: "goal",
                             team: "home",
                             scorerName: scorer.name,
                             assisterName: assister ? assister.name : null,
-                            desc: `GOAL! ${scorer.name} scores for ${home}!`
+                            desc: `GOAL! ${scorer.name} scores for ${home}!${assistText}`
                         });
                     }
                 }
@@ -1394,10 +1502,12 @@ function parseSchedule(text) {
                     const goalRng = mulberry32(hashString(matchId + "_ga_" + i));
                     const scorer = getOutfieldPlayer(awaySquad, goalRng);
                     const minute = randInt(1, maxMinute);
+                    const phase = determinePhase(minute);
                     
                     if (goalRng() < 0.02) { // 2% chance offside
                         events.push({
                             minute,
+                            phase,
                             type: "goal_disallowed",
                             team: "away",
                             desc: `Goal disallowed! ${scorer.name} (${away}) is caught offside.`
@@ -1408,13 +1518,15 @@ function parseSchedule(text) {
                             const a = getOutfieldPlayer(awaySquad, goalRng);
                             if (a.name !== scorer.name) assister = a;
                         }
+                        const assistText = assister ? ` Assisted by ${assister.name}.` : '';
                         events.push({
                             minute,
+                            phase,
                             type: "goal",
                             team: "away",
                             scorerName: scorer.name,
                             assisterName: assister ? assister.name : null,
-                            desc: `GOAL! ${scorer.name} scores for ${away}!`
+                            desc: `GOAL! ${scorer.name} scores for ${away}!${assistText}`
                         });
                     }
                 }
@@ -1428,10 +1540,12 @@ function parseSchedule(text) {
                     const squad = isHome ? homeSquad : awaySquad;
                     const taker = getOutfieldPlayer(squad, rng);
                     const minute = randInt(1, maxMinute);
+                    const phase = determinePhase(minute);
                     
                     if (rng() < 0.76) { // 76% conversion rate
                         events.push({
                             minute,
+                            phase,
                             type: "goal",
                             isPen: true,
                             team: team,
@@ -1442,6 +1556,7 @@ function parseSchedule(text) {
                     } else {
                         events.push({
                             minute,
+                            phase,
                             type: "penalty_miss",
                             team: team,
                             desc: `Missed penalty! ${taker.name} (${teamName}) fails to convert from the spot.`
@@ -1458,13 +1573,15 @@ function parseSchedule(text) {
                     const squad = team === 'home' ? homeSquad : awaySquad;
                     const player = getEventPlayer(squad, rng);
                     const action = pick(actionTypes);
+                    const minute = randInt(1, maxMinute);
+                    const phase = determinePhase(minute);
                     let desc = '';
                     if (action === 'foul') desc = `Foul on ${player.name} (${teamName}). Freekick awarded to ${oppName}.`;
                     else if (action === 'shot_wide') desc = `Shot hit wide of the goal by ${player.name} (${teamName}).`;
                     else if (action === 'shot_save') desc = `Great save! The keeper denies ${player.name} (${teamName}).`;
                     else if (action === 'corner') desc = `Corner awarded to ${teamName}.`;
                     else if (action === 'offside') desc = `Offside against ${player.name} (${teamName}). Freekick awarded to ${oppName}.`;
-                    events.push({ minute: randInt(1, maxMinute), type: "action", team: team, desc: desc });
+                    events.push({ minute, phase, type: "action", team: team, desc: desc });
                 }
 
                 // Cards
@@ -1472,7 +1589,9 @@ function parseSchedule(text) {
                     const isHome = rng() > 0.5;
                     const teamName = isHome ? home : away;
                     const player = getEventPlayer(isHome ? homeSquad : awaySquad, rng);
-                    events.push({ minute: randInt(15, maxMinute), type: "yellow", team: isHome ? "home" : "away", desc: `Yellow card for ${player.name} (${teamName}).` });
+                    const minute = randInt(15, maxMinute);
+                    const phase = determinePhase(minute);
+                    events.push({ minute, phase, type: "yellow", team: isHome ? "home" : "away", desc: `Yellow card for ${player.name} (${teamName}).` });
                 }
 
                 // Red Cards (Rare)
@@ -1480,7 +1599,9 @@ function parseSchedule(text) {
                     const isHome = rng() > 0.5;
                     const teamName = isHome ? home : away;
                     const player = getEventPlayer(isHome ? homeSquad : awaySquad, rng);
-                    events.push({ minute: randInt(30, 85), type: "red", team: isHome ? "home" : "away", desc: `RED CARD! ${player.name} (${teamName}) is sent off.` });
+                    const minute = randInt(30, 85);
+                    const phase = determinePhase(minute);
+                    events.push({ minute, phase, type: "red", team: isHome ? "home" : "away", desc: `RED CARD! ${player.name} (${teamName}) is sent off.` });
                 }
 
                 // Injuries (RARE - 4% chance)
@@ -1494,8 +1615,12 @@ function parseSchedule(text) {
                     else if (injType === 2) durationText = `${randInt(2, 4)} weeks`;
                     else durationText = `${randInt(1, 3)} months`;
 
+                    const minute = randInt(10, 85);
+                    const phase = determinePhase(minute);
+
                     events.push({
-                        minute: randInt(10, 85),
+                        minute,
+                        phase,
                         type: "injury",
                         team: isHome ? "home" : "away",
                         desc: `Injury: ${player.name} (${teamName}) is forced off. Out for ${durationText}.`
@@ -1506,14 +1631,19 @@ function parseSchedule(text) {
                 const finalHomeScore = events.filter(e => e.type === 'goal' && e.team === 'home').length;
                 const finalAwayScore = events.filter(e => e.type === 'goal' && e.team === 'away').length;
 
-                events.push({ minute: 0, type: "phase", phase: "1H", desc: "Referee blows for the start of the first half." });
-                events.push({ minute: 45, type: "phase", phase: "1H", desc: `The match official has announced ${injuryTime1H} minutes of added time.` });
-                events.push({ minute: 45 + injuryTime1H, type: "phase", phase: "1H", desc: "Referee blows for the end of the first half." });
-                events.push({ minute: 45, type: "phase", phase: "2H", desc: "Referee blows for the start of the second half." });
-                events.push({ minute: 90, type: "phase", phase: "2H", desc: `The match official has announced ${injuryTime2H} minutes of added time.` });
-                events.push({ minute: maxMinute, type: "phase", phase: "2H", desc: `Referee blows for the end of the game. Final score: ${finalHomeScore}-${finalAwayScore}.` });
+                events.push({ minute: 0, phase: "1H", type: "phase", desc: "Referee blows for the start of the first half." });
+                events.push({ minute: 45, phase: "1H", type: "phase", desc: `The match official has announced ${injuryTime1H} minutes of added time.` });
+                events.push({ minute: 45 + injuryTime1H, phase: "1H", type: "phase", desc: "Referee blows for the end of the first half." });
+                
+                events.push({ minute: 45, phase: "2H", type: "phase", desc: "Referee blows for the start of the second half." });
+                events.push({ minute: 90, phase: "2H", type: "phase", desc: `The match official has announced ${injuryTime2H} minutes of added time.` });
+                events.push({ minute: maxMinute, phase: "2H", type: "phase", desc: `Referee blows for the end of the game. Final score: ${finalHomeScore}-${finalAwayScore}.` });
 
-                events.sort((a,b) => a.minute - b.minute);
+                // Group all 1H events before all 2H events, then sort by minute
+                events.sort((a,b) => {
+                    if (a.phase !== b.phase) return a.phase === '1H' ? -1 : 1;
+                    return a.minute - b.minute;
+                });
 
                 matches.push({
                     id: matchId, matchday: currentMatchday, homeTeam: home, awayTeam: away,
@@ -1666,7 +1796,7 @@ function calculateSquadStats(teamName) {
             let r = rng();
             if (r < 0.5) scorerIdx = 8 + Math.floor(rng() * 3); // FWD
             else if (r < 0.8) scorerIdx = 5 + Math.floor(rng() * 3); // MID
-            else scorerIdx = Math.floor(rng() * 5); // DEF/GK
+            else scorerIdx = 1 + Math.floor(rng() * 4); // DEF (Goalkeeper strictly excluded)
             
             squad[scorerIdx].goals++;
             
@@ -1909,31 +2039,51 @@ function renderHome() {
     const table = buildTable();
     const now = Date.now();
     
-    // 1. Featured Match
-    const upcomingMatch = MATCH_SCHEDULE.find(m => getLiveState(m, now).phase === 'upcoming');
-    const badge = document.getElementById('fBadge');
+    // 1. Featured Match (Prioritize Live)
+    let featuredMatch = MATCH_SCHEDULE.find(m => {
+        const phase = getLiveState(m, now).phase;
+        return phase === '1H' || phase === '2H' || phase === 'HT';
+    });
+    if (!featuredMatch) {
+        featuredMatch = MATCH_SCHEDULE.find(m => getLiveState(m, now).phase === 'upcoming');
+    }
     
-    if (upcomingMatch) {
-        const d = new Date(upcomingMatch.startTime);
-        badge.textContent = `Matchday ${upcomingMatch.matchday} · Featured Match`;
-        document.getElementById('fTitle').textContent = `${upcomingMatch.homeTeam} vs ${upcomingMatch.awayTeam}`;
-        document.getElementById('fSub').textContent = `${d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })} · ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        document.getElementById('fTeams').innerHTML = `${crest(upcomingMatch.homeTeam, 'lg')} <span>${upcomingMatch.homeTeam}</span> <span class="f-vs">VS</span> <span>${upcomingMatch.awayTeam}</span> ${crest(upcomingMatch.awayTeam, 'lg')}`;
-    } else {
-        const finished = MATCH_SCHEDULE
-            .filter(m => getLiveState(m, now).phase === 'FT')
-            .map(m => {
-                const state = getLiveState(m, now);
-                const score = calculateScore(m, state.currentM);
-                return { home: m.homeTeam, homeScore: score.home, away: m.awayTeam, awayScore: score.away, date: m.startTime };
-            });
+    const badge = document.getElementById('fBadge');
+    if (featuredMatch) {
+        const state = getLiveState(featuredMatch, now);
+        const d = new Date(featuredMatch.startTime);
         
+        if (state.phase === '1H' || state.phase === '2H' || state.phase === 'HT') {
+            badge.textContent = `Matchday ${featuredMatch.matchday} · Live Now`;
+            document.getElementById('fSub').innerHTML = `<span id="featured-clock">Loading clock...</span>`;
+        } else {
+            badge.textContent = `Matchday ${featuredMatch.matchday} · Featured Match`;
+            document.getElementById('fSub').textContent = `${d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })} · ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        }
+        
+        document.getElementById('fTitle').textContent = `${featuredMatch.homeTeam} vs ${featuredMatch.awayTeam}`;
+        document.getElementById('fTeams').innerHTML = `${crest(featuredMatch.homeTeam, 'lg')} <span>${featuredMatch.homeTeam}</span> <span class="f-vs">VS</span> <span>${featuredMatch.awayTeam}</span> ${crest(featuredMatch.awayTeam, 'lg')}`;
+        
+        const featuredClock = document.getElementById('featured-clock');
+        if (featuredClock) {
+            let clockText = '';
+            if (state.phase === '1H') {
+                clockText = state.currentM > 45 ? `Live: 45+${formatClock(state.displaySec - 45*60)}` : `Live: ${formatClock(state.displaySec)}`;
+            } else if (state.phase === '2H') {
+                clockText = state.currentM > 90 ? `Live: 90+${formatClock(state.displaySec - 90*60)}` : `Live: ${formatClock(state.displaySec)}`;
+            } else if (state.phase === 'HT') {
+                clockText = `Half Time`;
+            }
+            featuredClock.textContent = clockText;
+        }
+    } else {
+        const finished = MATCH_SCHEDULE.filter(m => getLiveState(m, now).phase === 'FT');
         const last = finished[finished.length - 1];
         if (last) {
-            badge.textContent = `Full time · Matchday ${last.matchday || MATCH_SCHEDULE.find(m => m.homeTeam === last.home && m.awayTeam === last.away).matchday}`;
-            document.getElementById('fTitle').textContent = `${last.home} vs ${last.away}`;
+            badge.textContent = `Full time · Matchday ${last.matchday}`;
+            document.getElementById('fTitle').textContent = `${last.homeTeam} vs ${last.awayTeam}`;
             document.getElementById('fSub').textContent = 'Full time';
-            document.getElementById('fTeams').innerHTML = `${crest(last.home,'lg')} <span>${last.home}</span><span class="f-vs">${last.homeScore} – ${last.awayScore}</span><span>${last.away}</span> ${crest(last.away,'lg')}`;
+            document.getElementById('fTeams').innerHTML = `${crest(last.homeTeam,'lg')} <span>${last.homeTeam}</span><span class="f-vs">${last.homeScore} – ${last.awayScore}</span><span>${last.awayTeam}</span> ${crest(last.awayTeam,'lg')}`;
         }
     }
 
@@ -2050,7 +2200,20 @@ function formatClock(seconds) {
 
 const isLivePhase = p => p === '1H' || p === '2H' || p === 'HT';
 
-function matchRowHtml(m) {
+function ordinalRank(rank) {
+  const mod100 = rank % 100;
+  const suffix = mod100 >= 11 && mod100 <= 13 ? 'th' : ({1:'st',2:'nd',3:'rd'}[rank % 10] || 'th');
+  return `${rank}${suffix}`;
+}
+
+function rankForTeam(teamName, table) {
+  const row = table.find(c => c.name === teamName);
+  return row ? ordinalRank(row.rank) : '—';
+}
+
+function matchRowHtml(m, table = buildTable()) {
+  const homeRank = rankForTeam(m.homeTeam, table);
+  const awayRank = rankForTeam(m.awayTeam, table);
   const d = new Date(m.startTime);
   let state = 'upcoming', status;
   const live = getLiveState(m, Date.now());
@@ -2063,7 +2226,7 @@ function matchRowHtml(m) {
     } else {
         timeDisplay = live.currentM > 90 ? `90+${formatClock(live.displaySec - 90*60)}` : formatClock(live.displaySec);
     }
-    status = `<span class="st-main live" style="color:var(--accent);display:flex;gap:6px;align-items:center;"><i class="live-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);"></i>${timeDisplay}</span><span class="st-sub" style="font-size:11px;font-weight:600;color:var(--muted)">Live</span>`;
+    status = `<span class="st-main live" style="color:var(--accent);display:flex;gap:6px;align-items:center;"><i class="live-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);"></i><span id="clock-${m.id}">${timeDisplay}</span></span><span class="st-sub" style="font-size:11px;font-weight:600;color:var(--muted)">Live</span>`;
   } else if (live.phase === 'HT') {
     state = 'live';
     status = `<span class="st-main ht" style="color:#ffd97a;">HT</span><span class="st-sub" style="font-size:11px;font-weight:600;color:var(--muted)">${formatClock(live.displaySec)}</span>`;
@@ -2081,9 +2244,9 @@ function matchRowHtml(m) {
 
   return `<button type="button" class="match-row ${state}" data-id="${m.id}">
       <span class="status" style="display:flex;flex-direction:column;gap:1px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.25">${status}</span>
-      <span class="team home" style="display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;font-weight:650;font-size:15px;"><span class="t-name">${m.homeTeam}</span>${crest(m.homeTeam)}</span>
+      <span class="team home" style="display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;font-weight:650;font-size:15px;"><span class="t-name">${m.homeTeam}<small class="team-rank">${homeRank}</small></span>${crest(m.homeTeam)}</span>
       ${score}
-      <span class="team away" style="display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;">${crest(m.awayTeam)}<span class="t-name">${m.awayTeam}</span></span>
+      <span class="team away" style="display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;">${crest(m.awayTeam)}<span class="t-name">${m.awayTeam}<small class="team-rank">${awayRank}</small></span></span>
     </button>`;
 }
 
@@ -2091,6 +2254,7 @@ function renderMatches() {
   const list = document.getElementById('matchesList');
   const selectedMd = matchdaySelect.value;
   const now = Date.now();
+  const standings = buildTable();
 
   let filtered = MATCH_SCHEDULE;
   if (selectedMd !== 'all') {
@@ -2121,7 +2285,7 @@ function renderMatches() {
   list.innerHTML = groups.map(g => `
     <section>
       <h2 style="display:flex;align-items:center;gap:8px;margin:0;padding:10px 2px;font-size:13px;font-weight:700;color:${g.live ? 'var(--accent)' : 'var(--muted)'}">${g.live ? '<i class="live-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);"></i>' : ''}${g.title}</h2>
-      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)">${g.items.map(matchRowHtml).join('')}</div>
+      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)">${g.items.map(m => matchRowHtml(m, standings)).join('')}</div>
     </section>`).join('');
 }
 
@@ -2226,8 +2390,11 @@ window.openModal = function(id) {
     if (!m) return;
     activeMatchId = id;
 
-    document.getElementById('mHomeTeam').innerHTML = `${crest(m.homeTeam, 'lg')}<span>${m.homeTeam}</span>`;
-    document.getElementById('mAwayTeam').innerHTML = `${crest(m.awayTeam, 'lg')}<span>${m.awayTeam}</span>`;
+    const standings = buildTable();
+    const homeRank = rankForTeam(m.homeTeam, standings);
+    const awayRank = rankForTeam(m.awayTeam, standings);
+    document.getElementById('mHomeTeam').innerHTML = `${crest(m.homeTeam, 'lg')}<span class="modal-team-label"><span>${m.homeTeam}</span><small class="modal-team-rank">${homeRank}</small></span>`;
+    document.getElementById('mAwayTeam').innerHTML = `${crest(m.awayTeam, 'lg')}<span class="modal-team-label"><span>${m.awayTeam}</span><small class="modal-team-rank">${awayRank}</small></span>`;
     document.getElementById('mEvents').innerHTML = '';
 
     updateModalData();
@@ -2275,7 +2442,7 @@ function appendEventToModal(e) {
     row.className = 'event-row';
     row.style.cssText = rowClass;
     row.innerHTML = `
-        <div class="event-min">${e.minute}'</div>
+        <div class="event-min">${Math.floor(e.minute)}'</div>
         <div class="event-icon">${icon}</div>
         <div class="event-text">${e.desc}</div>
     `;
@@ -2344,10 +2511,15 @@ function updateModalData() {
 
     const evContainer = document.getElementById('mEvents');
     const visibleEvents = m.events.filter(e => {
+        if (live.phase === 'upcoming') return false;
         if (live.phase === 'FT') return true;
-        if (live.phase === '1H' && e.phase === '2H') return false;
-        if (live.phase === 'HT' && e.phase === '2H') return false;
-        return e.minute <= live.currentM;
+        if (live.phase === '1H' || live.phase === 'HT') {
+            return e.phase === '1H' && e.minute <= live.currentM;
+        }
+        if (live.phase === '2H') {
+            return e.phase === '1H' || (e.phase === '2H' && e.minute <= live.currentM);
+        }
+        return false;
     });
 
     const currentCount = evContainer.children.length;
@@ -2545,31 +2717,103 @@ document.getElementById('reset').addEventListener('click', () => {
   renderTable(buildTable());
 });
 
-// Initial Boot
-function tick() {
+function updateClocks() {
     const now = Date.now();
-    MATCH_SCHEDULE.forEach(match => {
-        const live = getLiveState(match, now);
-        match.phase = live.phase;
-        match.displaySec = live.displaySec;
-        match.currentM = live.currentM;
-        const score = calculateScore(match, live.currentM);
-        match.homeScore = score.home;
-        match.awayScore = score.away;
-    });
+    const matchesVisible = document.getElementById('matchesView').style.display !== 'none';
+    const homeVisible = document.getElementById('homeView').style.display !== 'none';
     
-    let visibleEventCount = 0;
-    MATCH_SCHEDULE.forEach(m => visibleEventCount += m.events.filter(e => m.phase === 'FT' || e.minute <= m.currentM).length);
-    const sig = MATCH_SCHEDULE.map(m => `${m.phase}|${m.homeScore}-${m.awayScore}`).join(',') + '|' + visibleEventCount;
-
-    if (sig !== homeSig) {
-        homeSig = sig;
-        if (document.getElementById('homeView').style.display !== 'none') renderHome();
-        if (document.getElementById('standingsView').style.display !== 'none') updateStats();
+    if (matchesVisible) {
+        MATCH_SCHEDULE.forEach(m => {
+            const live = getLiveState(m, now);
+            if (live.phase === '1H' || live.phase === '2H') {
+                const clockEl = document.getElementById(`clock-${m.id}`);
+                if (clockEl) {
+                    let timeDisplay = '';
+                    if (live.phase === '1H') {
+                        timeDisplay = live.currentM > 45 ? `45+${formatClock(live.displaySec - 45*60)}` : formatClock(live.displaySec);
+                    } else {
+                        timeDisplay = live.currentM > 90 ? `90+${formatClock(live.displaySec - 90*60)}` : formatClock(live.displaySec);
+                    }
+                    clockEl.textContent = timeDisplay;
+                }
+            }
+        });
     }
     
-    if (document.getElementById('matchesView').style.display !== 'none') renderMatches();
-    if (activeMatchId) updateModalData();
+    if (homeVisible) {
+        const featuredClock = document.getElementById('featured-clock');
+        if (featuredClock) {
+            const liveMatch = MATCH_SCHEDULE.find(m => {
+                const phase = getLiveState(m, now).phase;
+                return phase === '1H' || phase === '2H' || phase === 'HT';
+            });
+            if (liveMatch) {
+                const state = getLiveState(liveMatch, now);
+                let clockText = '';
+                if (state.phase === '1H') {
+                    clockText = state.currentM > 45 ? `Live: 45+${formatClock(state.displaySec - 45*60)}` : `Live: ${formatClock(state.displaySec)}`;
+                } else if (state.phase === '2H') {
+                    clockText = state.currentM > 90 ? `Live: 90+${formatClock(state.displaySec - 90*60)}` : `Live: ${formatClock(state.displaySec)}`;
+                } else if (state.phase === 'HT') {
+                    clockText = `Half Time`;
+                }
+                featuredClock.textContent = clockText;
+            }
+        }
+    }
+    
+    if (activeMatchId) {
+        const m = MATCH_SCHEDULE.find(x => x.id === activeMatchId);
+        if (m) {
+            const live = getLiveState(m, now);
+            const clockEl = document.getElementById('mClock');
+            if (clockEl) {
+                let displayClock = '';
+                if (live.phase === '1H') {
+                    displayClock = live.currentM > 45 ? `45:00 + ${formatClock(live.displaySec - 45*60)}` : formatClock(live.displaySec);
+                } else if (live.phase === '2H') {
+                    displayClock = live.currentM > 90 ? `90:00 + ${formatClock(live.displaySec - 90*60)}` : formatClock(live.displaySec);
+                } else if (live.phase === 'HT') {
+                    displayClock = `HT ${formatClock(live.displaySec)}`;
+                } else if (live.phase === 'FT') {
+                    displayClock = 'FT';
+                }
+                if (clockEl.textContent !== displayClock) clockEl.textContent = displayClock;
+            }
+        }
+    }
+}
+
+function tick() {
+    try {
+        const now = Date.now();
+        MATCH_SCHEDULE.forEach(match => {
+            const live = getLiveState(match, now);
+            match.phase = live.phase;
+            match.displaySec = live.displaySec;
+            match.currentM = live.currentM;
+            const score = calculateScore(match, live.currentM);
+            match.homeScore = score.home;
+            match.awayScore = score.away;
+        });
+        
+        let visibleEventCount = 0;
+        MATCH_SCHEDULE.forEach(m => visibleEventCount += m.events.filter(e => m.phase === 'FT' || e.minute <= m.currentM).length);
+        const sig = MATCH_SCHEDULE.map(m => `${m.phase}|${m.homeScore}-${m.awayScore}`).join(',') + '|' + visibleEventCount;
+
+        if (sig !== homeSig) {
+            homeSig = sig;
+            if (document.getElementById('homeView').style.display !== 'none') renderHome();
+            if (document.getElementById('standingsView').style.display !== 'none') updateStats();
+            if (document.getElementById('matchesView').style.display !== 'none') renderMatches();
+        }
+        
+        updateClocks();
+        
+        if (activeMatchId) updateModalData();
+    } catch (e) {
+        console.error("Simulation tick error:", e);
+    }
 }
 
 tick(); // Initialize match states before initial render

@@ -1157,9 +1157,6 @@ const FLAG_SVG = {
   "🏴󠁧󠁢󠁥󠁮󠁧󠁿": ["England", '<path fill="#fff" d="M0 0h30v20H0z"/><path fill="#CE1124" d="M12 0h6v20h-6zM0 7h30v6H0z"/>']
 };
 
-const FIRST_NAMES = ["J.", "M.", "T.", "L.", "P.", "A.", "D.", "R.", "K.", "S.", "F.", "B.", "C.", "E.", "G.", "H.", "I.", "O.", "V.", "N.", "U.", "Z.", "Y.", "X."];
-const LAST_NAMES = ["Novák", "Kowalski", "Horváth", "Schmid", "Nowak", "Kovács", "Fischer", "Weber", "Mägi", "Varga", "Popescu", "Müller", "Jensen", "Lindqvist", "Bakker", "Šimić", "Petrov", "Virtanen", "Dvořák", "Horvat", "Lehner", "Kováč", "Kranjc", "Mlakar", "Novak", "Zupan", "Kralj", "Pavlin", "Kozel", "Babič", "Jurić", "Matić", "Babić", "Tomić", "Kovačić", "Božić", "Blažević", "Grgić", "Pavlović", "Radić"];
-
 const BUILT_IN_SQUADS = {
     "FK Vltava Praha": [
         { pos: "GK",  name: "J. Suchan",        nat: "🇨🇿" }, { pos: "RB",  name: "M. Zelenka",      nat: "🇨🇿" }, { pos: "CB",  name: "P. Doubek",      nat: "🇨🇿" }, { pos: "CB",  name: "T. Vavřinec",    nat: "🇨🇿" }, { pos: "LB",  name: "L. Křepelka",    nat: "🇨🇿" }, { pos: "CDM", name: "A. Šulc",         nat: "🇨🇿" }, { pos: "CM",  name: "S. Vondráček",    nat: "🇨🇿" }, { pos: "CAM", name: "Álvaro Molina",   nat: "🇪🇸" }, { pos: "RW",  name: "T. Jandera",      nat: "🇨🇿" }, { pos: "LW",  name: "R. Cardoso",      nat: "🇧🇷" }, { pos: "ST",  name: "K. Hruška",       nat: "🇨🇿" },
@@ -1279,7 +1276,33 @@ const BUILT_IN_SQUADS = {
     ],
     "Vienna Adler": [
         { pos: "GK",  name: "J. Stanković",     nat: "🇦🇹" }, { pos: "RB",  name: "M. Kvasnička",    nat: "🇦🇹" }, { pos: "CB",  name: "P. Wimberger",    nat: "🇦🇹" }, { pos: "CB",  name: "T. Mahrer",       nat: "🇦🇹" }, { pos: "LB",  name: "L. Baltaxa",      nat: "🇦🇹" }, { pos: "CDM", name: "A. Grünberger",   nat: "🇦🇹" }, { pos: "CM",  name: "S. Fink",         nat: "🇦🇹" }, { pos: "CAM", name: "F. Winkler",      nat: "🇦🇹" }, { pos: "RW",  name: "D. Fischer",      nat: "🇦🇹" }, { pos: "LW",  name: "R. Keles",        nat: "🇦🇹" }, { pos: "ST",  name: "L. Pavlović",     nat: "🇷🇸" },
-        { pos: "GK",  name: "B. Sahin",         nat: "🇦🇹" }, { pos: "DEF", name: "E. Handl",        nat: "🇦🇹" }, { pos: "DEF", name: "
+        { pos: "GK",  name: "B. Sahin",         nat: "🇦🇹" }, { pos: "DEF", name: "E. Handl",        nat: "🇦🇹" }, { pos: "DEF", name: "G. Dovedaner",    nat: "🇦🇹" }, { pos: "MID", name: "H. Martinek",     nat: "🇦🇹" }, { pos: "MID", name: "I. Ebner",        nat: "🇦🇹" }, { pos: "FWD", name: "J. Huszár",       nat: "🇦🇹" }, { pos: "FWD", name: "O. Tabak",        nat: "🇦🇹" }
+    ],
+    "SV Eisenwald": [
+        { pos: "GK",  name: "J. Lukse",         nat: "🇦🇹" }, { pos: "RB",  name: "M. Huber",        nat: "🇦🇹" }, { pos: "CB",  name: "P. Némethy",      nat: "🇦🇹" }, { pos: "CB",  name: "T. Lackner",      nat: "🇦🇹" }, { pos: "LB",  name: "L. Gugg",         nat: "🇦🇹" }, { pos: "CDM", name: "A. Zöller",       nat: "🇦🇹" }, { pos: "CM",  name: "K. Berger",       nat: "🇦🇹" }, { pos: "CAM", name: "F. Riedl",        nat: "🇦🇹" }, { pos: "RW",  name: "D. Ademi",        nat: "🇦🇹" }, { pos: "LW",  name: "R. Lechner",      nat: "🇦🇹" }, { pos: "ST",  name: "T. Kvasnička",    nat: "🇨🇿" },
+        { pos: "GK",  name: "B. Sallinger",     nat: "🇦🇹" }, { pos: "DEF", name: "E. Ostrowski",    nat: "🇦🇹" }, { pos: "DEF", name: "G. Brugger",      nat: "🇦🇹" }, { pos: "MID", name: "H. Klem",         nat: "🇦🇹" }, { pos: "MID", name: "I. Zubak",        nat: "🇦🇹" }, { pos: "FWD", name: "J. Vučić",        nat: "🇦🇹" }, { pos: "FWD", name: "O. Aydin",        nat: "🇦🇹" }
+    ],
+    "Debrecen Vasas": [
+        { pos: "GK",  name: "J. Moga",          nat: "🇭🇺" }, { pos: "RB",  name: "M. Ferenczi",     nat: "🇭🇺" }, { pos: "CB",  name: "P. Baráth",       nat: "🇭🇺" }, { pos: "CB",  name: "T. Papp",         nat: "🇭🇺" }, { pos: "LB",  name: "L. Bódi",         nat: "🇭🇺" }, { pos: "CDM", name: "A. Fodor",        nat: "🇭🇺" }, { pos: "CM",  name: "S. Lončarić",     nat: "🇭🇺" }, { pos: "CAM", name: "F. Fecske",       nat: "🇭🇺" }, { pos: "RW",  name: "D. Bódi",         nat: "🇭🇺" }, { pos: "LW",  name: "R. Kundracz",     nat: "🇭🇺" }, { pos: "ST",  name: "M. Szántó",       nat: "🇭🇺" },
+        { pos: "GK",  name: "B. Nadady",        nat: "🇭🇺" }, { pos: "DEF", name: "E. Kuti",         nat: "🇭🇺" }, { pos: "DEF", name: "G. Bódi",         nat: "🇭🇺" }, { pos: "MID", name: "H. Benkő",        nat: "🇭🇺" }, { pos: "MID", name: "I. Bódis",        nat: "🇭🇺" }, { pos: "FWD", name: "J. Kinyik",       nat: "🇭🇺" }, { pos: "FWD", name: "O. Sipos",        nat: "🇭🇺" }
+    ],
+    "Gornik Bialystok": [
+        { pos: "GK",  name: "J. Wrona",         nat: "🇵🇱" }, { pos: "RB",  name: "M. Sikorski",      nat: "🇵🇱" }, { pos: "CB",  name: "A. Malinowski",    nat: "🇵🇱" }, { pos: "CB",  name: "T. Ciesielski",    nat: "🇵🇱" }, { pos: "LB",  name: "L. Wójcik",        nat: "🇵🇱" }, { pos: "CDM", name: "A. Zięba",         nat: "🇵🇱" }, { pos: "CM",  name: "S. Kasprzak",      nat: "🇵🇱" }, { pos: "CAM", name: "F. Nowicki",       nat: "🇵🇱" }, { pos: "RW",  name: "D. Sobczak",       nat: "🇵🇱" }, { pos: "LW",  name: "R. Michalak",      nat: "🇵🇱" }, { pos: "ST",  name: "G. Ferreira",      nat: "🇧🇷" },
+        { pos: "GK",  name: "B. Kaczmarek",     nat: "🇵🇱" }, { pos: "DEF", name: "E. Bednarek",      nat: "🇵🇱" }, { pos: "DEF", name: "G. Tomczyk",       nat: "🇵🇱" }, { pos: "MID", name: "H. Sawicki",       nat: "🇵🇱" }, { pos: "MID", name: "I. Adamczyk",      nat: "🇵🇱" }, { pos: "FWD", name: "J. Krupa",         nat: "🇵🇱" }, { pos: "FWD", name: "O. Sadowski",      nat: "🇵🇱" }
+    ],
+    "FC Danubia": [
+        { pos: "GK",  name: "J. Hegedűs",       nat: "🇭🇺" }, { pos: "RB",  name: "M. Mészáros",     nat: "🇭🇺" }, { pos: "CB",  name: "P. Szűcs",        nat: "🇭🇺" }, { pos: "CB",  name: "T. Tóth",         nat: "🇭🇺" }, { pos: "LB",  name: "L. Nagy",         nat: "🇭🇺" }, { pos: "CDM", name: "A. Kovács",       nat: "🇭🇺" }, { pos: "CM",  name: "M. Zeman",        nat: "🇸🇰" }, { pos: "CAM", name: "F. Varga",        nat: "🇭🇺" }, { pos: "RW",  name: "D. Molnár",       nat: "🇭🇺" }, { pos: "LW",  name: "R. Balogh",       nat: "🇭🇺" }, { pos: "ST",  name: "A. Vuković",      nat: "🇷🇸" },
+        { pos: "GK",  name: "B. Szalai",        nat: "🇭🇺" }, { pos: "DEF", name: "E. Lakatos",      nat: "🇭🇺" }, { pos: "DEF", name: "G. Takács",       nat: "🇭🇺" }, { pos: "MID", name: "H. Kiss",         nat: "🇭🇺" }, { pos: "MID", name: "I. Németh",       nat: "🇭🇺" }, { pos: "FWD", name: "J. Simon",        nat: "🇭🇺" }, { pos: "FWD", name: "O. Orsós",        nat: "🇭🇺" }
+    ],
+    "Warsaw Legion": [
+        { pos: "GK",  name: "J. Zawadzki",      nat: "🇵🇱" }, { pos: "RB",  name: "M. Wilczek",      nat: "🇵🇱" }, { pos: "CB",  name: "P. Rutkowski",     nat: "🇵🇱" }, { pos: "CB",  name: "T. Brzeziński",    nat: "🇵🇱" }, { pos: "LB",  name: "L. Marczak",       nat: "🇵🇱" }, { pos: "CDM", name: "T. Wróblewski",    nat: "🇵🇱" }, { pos: "CM",  name: "S. Czarnecki",     nat: "🇵🇱" }, { pos: "CAM", name: "F. Jaworski",      nat: "🇵🇱" }, { pos: "RW",  name: "D. Pawłowski",     nat: "🇵🇱" }, { pos: "LW",  name: "R. Dąbrowski",     nat: "🇵🇱" }, { pos: "ST",  name: "L. Fernández",     nat: "🇦🇷" },
+        { pos: "GK",  name: "B. Walczak",       nat: "🇵🇱" }, { pos: "DEF", name: "E. Sikora",        nat: "🇵🇱" }, { pos: "DEF", name: "G. Witkowski",     nat: "🇵🇱" }, { pos: "MID", name: "H. Wesołowski",    nat: "🇵🇱" }, { pos: "MID", name: "I. Szymczak",      nat: "🇵🇱" }, { pos: "FWD", name: "J. Przybył",       nat: "🇵🇱" }, { pos: "FWD", name: "O. Nowakowski",    nat: "🇵🇱" }
+    ],
+    "FC Wislania": [
+        { pos: "GK",  name: "J. Grabowski",     nat: "🇵🇱" }, { pos: "RB",  name: "M. Frąckowiak",    nat: "🇵🇱" }, { pos: "CB",  name: "A. Weber",         nat: "🇩🇪" }, { pos: "CB",  name: "T. Kaczmarek",     nat: "🇵🇱" }, { pos: "LB",  name: "L. Kunicki",       nat: "🇵🇱" }, { pos: "CDM", name: "A. Chojnacki",     nat: "🇵🇱" }, { pos: "CM",  name: "S. Kozicki",       nat: "🇵🇱" }, { pos: "CAM", name: "F. Bielski",       nat: "🇵🇱" }, { pos: "RW",  name: "D. Szydłowski",    nat: "🇵🇱" }, { pos: "LW",  name: "R. Zaręba",        nat: "🇵🇱" }, { pos: "ST",  name: "V. Okonkwo",       nat: "🇳🇬" },
+        { pos: "GK",  name: "B. Kleszcz",       nat: "🇵🇱" }, { pos: "DEF", name: "E. Grzybowski",    nat: "🇵🇱" }, { pos: "DEF", name: "G. Jarosz",        nat: "🇵🇱" }, { pos: "MID", name: "H. Mularczyk",     nat: "🇵🇱" }, { pos: "MID", name: "I. Cybulski",      nat: "🇵🇱" }, { pos: "FWD", name: "J. Stachowiak",    nat: "🇵🇱" }, { pos: "FWD", name: "O. Zborowski",     nat: "🇵🇱" }
+    ]
+};
 
 let activeStatCategory = 'goals';
 let homeSig = '';

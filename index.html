@@ -128,9 +128,6 @@ h1{font-size:clamp(26px,3.6vw,36px);line-height:1.1;letter-spacing:-.03em;margin
 .match-row:last-child{border-bottom:0}
 .match-row:hover{background:#17212f}
 .match-row.live{background:linear-gradient(90deg,rgba(185,243,107,.08),transparent 60%);box-shadow:inset 3px 0 0 var(--accent)}
-.team-rank{display:inline-block;margin-left:5px;color:var(--muted);font-size:10px;font-weight:600;white-space:nowrap;vertical-align:baseline}
-.modal-team-label{display:flex;flex-direction:column;gap:2px;min-width:0}
-.modal-team-rank{font-size:11px;line-height:1.2;font-weight:600;color:var(--muted)}
 
 /* Standings Zones */
 #tableBody tr.zone-ucl td:first-child{box-shadow:inset 3px 0 0 var(--z-ucl)}
@@ -1165,134 +1162,124 @@ const LAST_NAMES = ["Novák", "Kowalski", "Horváth", "Schmid", "Nowak", "Kovác
 
 const BUILT_IN_SQUADS = {
     "FK Vltava Praha": [
-        { pos: "GK", name: "Aren Vardin", nat: "🇨🇿" }, { pos: "RB", name: "Milan Varvek", nat: "🇨🇿" }, { pos: "CB", name: "Tomas Varlorn", nat: "🇨🇿" }, { pos: "CB", name: "Niko Varvich", nat: "🇨🇿" }, { pos: "LB", name: "Dario Vardaro", nat: "🇨🇿" }, { pos: "CDM", name: "Lukas Varsen", nat: "🇨🇿" }, { pos: "CM", name: "Mateo Varmir", nat: "🇨🇿" }, { pos: "CAM", name: "Bastian Varvane", nat: "🇪🇸" }, { pos: "RW", name: "Emil Varkell", nat: "🇨🇿" }, { pos: "LW", name: "Sandro Varzic", nat: "🇧🇷" }, { pos: "ST", name: "Adrian Vartov", nat: "🇨🇿" },
-        { pos: "GK", name: "Filip Varren", nat: "🇨🇿" }, { pos: "DEF", name: "Noel Vardell", nat: "🇳🇱" }, { pos: "DEF", name: "Viktor Varvar", nat: "🇨🇿" }, { pos: "MID", name: "Leon Veldin", nat: "🇧🇷" }, { pos: "MID", name: "Marko Velvek", nat: "🇨🇿" }, { pos: "FWD", name: "Jan Vellorn", nat: "🇨🇿" }, { pos: "FWD", name: "Tobias Velvich", nat: "🇳🇬" }
+        { pos: "GK",  name: "J. Suchan",        nat: "🇨🇿" }, { pos: "RB",  name: "M. Zelenka",      nat: "🇨🇿" }, { pos: "CB",  name: "P. Doubek",      nat: "🇨🇿" }, { pos: "CB",  name: "T. Vavřinec",    nat: "🇨🇿" }, { pos: "LB",  name: "L. Křepelka",    nat: "🇨🇿" }, { pos: "CDM", name: "A. Šulc",         nat: "🇨🇿" }, { pos: "CM",  name: "S. Vondráček",    nat: "🇨🇿" }, { pos: "CAM", name: "Álvaro Molina",   nat: "🇪🇸" }, { pos: "RW",  name: "T. Jandera",      nat: "🇨🇿" }, { pos: "LW",  name: "R. Cardoso",      nat: "🇧🇷" }, { pos: "ST",  name: "K. Hruška",       nat: "🇨🇿" },
+        { pos: "GK",  name: "B. Žalud",         nat: "🇨🇿" }, { pos: "DEF", name: "M. van Loon",     nat: "🇳🇱" }, { pos: "DEF", name: "G. Rousek",       nat: "🇨🇿" }, { pos: "MID", name: "Lucas Faria",     nat: "🇧🇷" }, { pos: "MID", name: "I. Pátek",        nat: "🇨🇿" }, { pos: "FWD", name: "J. Šťastný",      nat: "🇨🇿" }, { pos: "FWD", name: "E. Nwosu",        nat: "🇳🇬" }
     ],
     "Maribor Crown": [
-        { pos: "GK", name: "Ruben Veldaro", nat: "🇸🇮" }, { pos: "RB", name: "Ivo Velsen", nat: "🇸🇮" }, { pos: "CB", name: "Alen Velmir", nat: "🇸🇮" }, { pos: "CB", name: "Deni Velvane", nat: "🇸🇮" }, { pos: "LB", name: "Marek Velkell", nat: "🇸🇮" }, { pos: "CDM", name: "Oskar Velzic", nat: "🇸🇮" }, { pos: "CM", name: "Elias Veltov", nat: "🇭🇷" }, { pos: "CAM", name: "Robin Velren", nat: "🇸🇮" }, { pos: "RW", name: "Miro Veldell", nat: "🇷🇸" }, { pos: "LW", name: "Damir Velvar", nat: "🇸🇮" }, { pos: "ST", name: "Karlo Vovdin", nat: "🇸🇮" },
-        { pos: "GK", name: "Andrej Vovvek", nat: "🇸🇮" }, { pos: "DEF", name: "Petar Vovlorn", nat: "🇧🇦" }, { pos: "DEF", name: "Loris Vovvich", nat: "🇸🇮" }, { pos: "MID", name: "Stefan Vovdaro", nat: "🇸🇮" }, { pos: "MID", name: "Gregor Vovsen", nat: "🇦🇱" }, { pos: "FWD", name: "Matis Vovmir", nat: "🇸🇮" }, { pos: "FWD", name: "Joris Vovvane", nat: "🇸🇮" }
+        { pos: "GK",  name: "V. Zorko",         nat: "🇸🇮" }, { pos: "RB",  name: "M. Bevk",         nat: "🇸🇮" }, { pos: "CB",  name: "A. Kumerdej",     nat: "🇸🇮" }, { pos: "CB",  name: "T. Rojc",        nat: "🇸🇮" }, { pos: "LB",  name: "L. Pinter",       nat: "🇸🇮" }, { pos: "CDM", name: "P. Kos",          nat: "🇸🇮" }, { pos: "CM",  name: "Ivan Marić",      nat: "🇭🇷" }, { pos: "CAM", name: "F. Šubic",        nat: "🇸🇮" }, { pos: "RW",  name: "N. Dermastja",    nat: "🇸🇮" }, { pos: "LW",  name: "R. Hrvatin",      nat: "🇸🇮" }, { pos: "ST",  name: "K. Pliberšek",    nat: "🇸🇮" },
+        { pos: "GK",  name: "B. Grošelj",       nat: "🇸🇮" }, { pos: "DEF", name: "M. Štrukelj",     nat: "🇸🇮" }, { pos: "DEF", name: "G. Ožbolt",       nat: "🇸🇮" }, { pos: "MID", name: "H. Pšeničnik",    nat: "🇸🇮" }, { pos: "MID", name: "A. Šabec",        nat: "🇸🇮" }, { pos: "FWD", name: "J. Šturm",        nat: "🇸🇮" }, { pos: "FWD", name: "O. Kokot",        nat: "🇸🇮" }
     ],
     "Ljubljana Vihor": [
-        { pos: "GK", name: "Tilen Vovkell", nat: "🇸🇮" }, { pos: "RB", name: "Bruno Vovzic", nat: "🇸🇮" }, { pos: "CB", name: "Rafael Vovtov", nat: "🇸🇮" }, { pos: "CB", name: "Elian Vovren", nat: "🇸🇮" }, { pos: "LB", name: "Aren Vovdell", nat: "🇸🇮" }, { pos: "CDM", name: "Milan Vovvar", nat: "🇸🇮" }, { pos: "CM", name: "Tomas Vundin", nat: "🇭🇷" }, { pos: "CAM", name: "Niko Vunvek", nat: "🇸🇮" }, { pos: "RW", name: "Dario Vunlorn", nat: "🇸🇮" }, { pos: "LW", name: "Lukas Vunvich", nat: "🇸🇮" }, { pos: "ST", name: "Mateo Vundaro", nat: "🇧🇷" },
-        { pos: "GK", name: "Bastian Vunsen", nat: "🇸🇮" }, { pos: "DEF", name: "Emil Vunmir", nat: "🇸🇮" }, { pos: "DEF", name: "Sandro Vunvane", nat: "🇲🇰" }, { pos: "MID", name: "Adrian Vunkell", nat: "🇸🇮" }, { pos: "MID", name: "Filip Vunzic", nat: "🇷🇸" }, { pos: "FWD", name: "Noel Vuntov", nat: "🇸🇮" }, { pos: "FWD", name: "Viktor Vunren", nat: "🇸🇮" }
+        { pos: "GK",  name: "M. Rupnik",        nat: "🇸🇮" }, { pos: "RB",  name: "M. Zajšek",       nat: "🇸🇮" }, { pos: "CB",  name: "P. Strnad",       nat: "🇸🇮" }, { pos: "CB",  name: "T. Primc",        nat: "🇸🇮" }, { pos: "LB",  name: "L. Hočevar",      nat: "🇸🇮" }, { pos: "CDM", name: "A. Fazarinc",     nat: "🇸🇮" }, { pos: "CM",  name: "Marko Barišić",   nat: "🇭🇷" }, { pos: "CAM", name: "F. Jež",          nat: "🇸🇮" }, { pos: "RW",  name: "D. Pirc",         nat: "🇸🇮" }, { pos: "LW",  name: "R. Šuštar",       nat: "🇸🇮" }, { pos: "ST",  name: "Gabriel Rocha",   nat: "🇧🇷" },
+        { pos: "GK",  name: "B. Abram",         nat: "🇸🇮" }, { pos: "DEF", name: "E. Kogovšek",     nat: "🇸🇮" }, { pos: "DEF", name: "S. Kramar",       nat: "🇸🇮" }, { pos: "MID", name: "H. Prosen",       nat: "🇸🇮" }, { pos: "MID", name: "N. Povše",        nat: "🇸🇮" }, { pos: "FWD", name: "J. Zorman",       nat: "🇸🇮" }, { pos: "FWD", name: "O. Šinkovec",     nat: "🇸🇮" }
     ],
     "Brno Viktoria": [
-        { pos: "GK", name: "Leon Vundell", nat: "🇨🇿" }, { pos: "RB", name: "Marko Vunvar", nat: "🇨🇿" }, { pos: "CB", name: "Jan Vekdin", nat: "🇨🇿" }, { pos: "CB", name: "Tobias Vekvek", nat: "🇨🇿" }, { pos: "LB", name: "Ruben Veklorn", nat: "🇨🇿" }, { pos: "CDM", name: "Ivo Vekvich", nat: "🇨🇿" }, { pos: "CM", name: "Alen Vekdaro", nat: "🇨🇿" }, { pos: "CAM", name: "Deni Veksen", nat: "🇦🇹" }, { pos: "RW", name: "Marek Vekmir", nat: "🇨🇿" }, { pos: "LW", name: "Oskar Vekvane", nat: "🇨🇿" }, { pos: "ST", name: "Elias Vekkell", nat: "🇳🇬" },
-        { pos: "GK", name: "Robin Vekzic", nat: "🇨🇿" }, { pos: "DEF", name: "Miro Vektov", nat: "🇨🇿" }, { pos: "DEF", name: "Damir Vekren", nat: "🇨🇿" }, { pos: "MID", name: "Karlo Vekdell", nat: "🇳🇱" }, { pos: "MID", name: "Andrej Vekvar", nat: "🇨🇿" }, { pos: "FWD", name: "Petar Visdin", nat: "🇨🇿" }, { pos: "FWD", name: "Loris Visvek", nat: "🇨🇿" }
+        { pos: "GK",  name: "M. Bartoš",        nat: "🇨🇿" }, { pos: "RB",  name: "M. Šindelář",     nat: "🇨🇿" }, { pos: "CB",  name: "P. Hrubý",        nat: "🇨🇿" }, { pos: "CB",  name: "T. Konečný",      nat: "🇨🇿" }, { pos: "LB",  name: "L. Vaněk",        nat: "🇨🇿" }, { pos: "CDM", name: "A. Šimek",        nat: "🇨🇿" }, { pos: "CM",  name: "S. Dušek",        nat: "🇨🇿" }, { pos: "CAM", name: "Florian Krejčí",  nat: "🇨🇿" }, { pos: "RW",  name: "D. Říha",         nat: "🇨🇿" }, { pos: "LW",  name: "R. Kolář",        nat: "🇨🇿" }, { pos: "ST",  name: "Chinedu Nwankwo", nat: "🇳🇬" },
+        { pos: "GK",  name: "J. Sýkora",        nat: "🇨🇿" }, { pos: "DEF", name: "E. Moravec",      nat: "🇨🇿" }, { pos: "DEF", name: "G. Tichý",        nat: "🇨🇿" }, { pos: "MID", name: "L. Kysela",       nat: "🇨🇿" }, { pos: "MID", name: "I. Musil",        nat: "🇨🇿" }, { pos: "FWD", name: "J. Hrabák",       nat: "🇨🇿" }, { pos: "FWD", name: "O. Ševčík",       nat: "🇨🇿" }
     ],
     "Dresden Adler": [
-        { pos: "GK", name: "Stefan Vislorn", nat: "🇩🇪" }, { pos: "RB", name: "Gregor Visvich", nat: "🇫🇷" }, { pos: "CB", name: "Matis Visdaro", nat: "🇩🇪" }, { pos: "CB", name: "Joris Vissen", nat: "🇩🇪" }, { pos: "LB", name: "Tilen Vismir", nat: "🇩🇪" }, { pos: "CDM", name: "Bruno Visvane", nat: "🇩🇪" }, { pos: "CM", name: "Rafael Viskell", nat: "🇩🇪" }, { pos: "CAM", name: "Elian Viszic", nat: "🇩🇪" }, { pos: "RW", name: "Aren Vistov", nat: "🇳🇱" }, { pos: "LW", name: "Milan Visren", nat: "🇩🇪" }, { pos: "ST", name: "Tomas Visdell", nat: "🇩🇪" },
-        { pos: "GK", name: "Niko Visvar", nat: "🇩🇪" }, { pos: "DEF", name: "Dario Vordin", nat: "🇩🇪" }, { pos: "DEF", name: "Lukas Vorvek", nat: "🇩🇪" }, { pos: "MID", name: "Mateo Vorlorn", nat: "🇩🇪" }, { pos: "MID", name: "Bastian Vorvich", nat: "🇭🇷" }, { pos: "FWD", name: "Emil Vordaro", nat: "🇩🇪" }, { pos: "FWD", name: "Sandro Vorsen", nat: "🇩🇪" }
+        { pos: "GK",  name: "J. Wenzel",        nat: "🇩🇪" }, { pos: "RB",  name: "T. Hartenstein",  nat: "🇩🇪" }, { pos: "CB",  name: "P. Krause",       nat: "🇩🇪" }, { pos: "CB",  name: "T. Lehmann",      nat: "🇩🇪" }, { pos: "LB",  name: "L. Bauer",        nat: "🇩🇪" }, { pos: "CDM", name: "A. Vogt",         nat: "🇩🇪" }, { pos: "CM",  name: "S. Reuter",       nat: "🇩🇪" }, { pos: "CAM", name: "F. Böhm",         nat: "🇩🇪" }, { pos: "RW",  name: "D. Kirsch",       nat: "🇩🇪" }, { pos: "LW",  name: "R. Franke",       nat: "🇩🇪" }, { pos: "ST",  name: "K. Wagner",       nat: "🇩🇪" },
+        { pos: "GK",  name: "B. Seidel",        nat: "🇩🇪" }, { pos: "DEF", name: "E. Gottwald",     nat: "🇩🇪" }, { pos: "DEF", name: "G. Ziegler",      nat: "🇩🇪" }, { pos: "MID", name: "H. Fiedler",      nat: "🇩🇪" }, { pos: "MID", name: "I. Heinrich",     nat: "🇩🇪" }, { pos: "FWD", name: "J. Ackermann",    nat: "🇩🇪" }, { pos: "FWD", name: "O. Sauer",        nat: "🇩🇪" }
     ],
     "KS Krakovia": [
-        { pos: "GK", name: "Adrian Vormir", nat: "🇵🇱" }, { pos: "RB", name: "Filip Vorvane", nat: "🇵🇱" }, { pos: "CB", name: "Noel Vorkell", nat: "🇩🇪" }, { pos: "CB", name: "Viktor Vorzic", nat: "🇵🇱" }, { pos: "LB", name: "Leon Vortov", nat: "🇵🇱" }, { pos: "CDM", name: "Marko Vorren", nat: "🇵🇱" }, { pos: "CM", name: "Jan Vordell", nat: "🇵🇱" }, { pos: "CAM", name: "Tobias Vorvar", nat: "🇵🇱" }, { pos: "RW", name: "Ruben Vavdin", nat: "🇵🇱" }, { pos: "LW", name: "Ivo Vavvek", nat: "🇵🇱" }, { pos: "ST", name: "Alen Vavlorn", nat: "🇦🇷" },
-        { pos: "GK", name: "Deni Vavvich", nat: "🇵🇱" }, { pos: "DEF", name: "Marek Vavdaro", nat: "🇵🇱" }, { pos: "DEF", name: "Oskar Vavsen", nat: "🇵🇱" }, { pos: "MID", name: "Elias Vavmir", nat: "🇵🇱" }, { pos: "MID", name: "Robin Vavvane", nat: "🇵🇱" }, { pos: "FWD", name: "Miro Vavkell", nat: "🇵🇱" }, { pos: "FWD", name: "Damir Vavzic", nat: "🇵🇱" }
+        { pos: "GK",  name: "J. Wróbel",        nat: "🇵🇱" }, { pos: "RB",  name: "M. Sikora",       nat: "🇵🇱" }, { pos: "CB",  name: "A. Baran",        nat: "🇵🇱" }, { pos: "CB",  name: "T. Cieślak",      nat: "🇵🇱" }, { pos: "LB",  name: "L. Mazur",        nat: "🇵🇱" }, { pos: "CDM", name: "A. Sowa",         nat: "🇵🇱" }, { pos: "CM",  name: "S. Dudek",        nat: "🇵🇱" }, { pos: "CAM", name: "F. Zając",        nat: "🇵🇱" }, { pos: "RW",  name: "D. Lis",          nat: "🇵🇱" }, { pos: "LW",  name: "R. Wilk",         nat: "🇵🇱" }, { pos: "ST",  name: "K. Krawczyk",     nat: "🇵🇱" },
+        { pos: "GK",  name: "B. Pawlak",        nat: "🇵🇱" }, { pos: "DEF", name: "E. Borkowski",    nat: "🇵🇱" }, { pos: "DEF", name: "G. Wrona",        nat: "🇵🇱" }, { pos: "MID", name: "H. Rogowski",     nat: "🇵🇱" }, { pos: "MID", name: "I. Stępień",      nat: "🇵🇱" }, { pos: "FWD", name: "J. Górski",       nat: "🇵🇱" }, { pos: "FWD", name: "O. Kubiak",       nat: "🇵🇱" }
     ],
     "Matterhorn FC": [
-        { pos: "GK", name: "Karlo Vavtov", nat: "🇪🇸" }, { pos: "RB", name: "Andrej Vavren", nat: "🇨🇭" }, { pos: "CB", name: "Petar Vavdell", nat: "🇭🇷" }, { pos: "CB", name: "Loris Vavvar", nat: "🇨🇭" }, { pos: "LB", name: "Stefan Vendin", nat: "🇫🇷" }, { pos: "CDM", name: "Gregor Venvek", nat: "🇨🇭" }, { pos: "CM", name: "Matis Venlorn", nat: "🇷🇸" }, { pos: "CAM", name: "Joris Venvich", nat: "🇵🇹" }, { pos: "RW", name: "Tilen Vendaro", nat: "🇪🇸" }, { pos: "LW", name: "Bruno Vensen", nat: "🇬🇷" }, { pos: "ST", name: "Luka Rdekovič", nat: "🇭🇷" },
-        { pos: "GK", name: "Rafael Venmir", nat: "🇨🇭" }, { pos: "DEF", name: "Elian Venvane", nat: "🇨🇭" }, { pos: "DEF", name: "Aren Venkell", nat: "🇨🇭" }, { pos: "MID", name: "Milan Venzic", nat: "🇨🇭" }, { pos: "MID", name: "Tomas Ventov", nat: "🇨🇭" }, { pos: "FWD", name: "Niko Venren", nat: "🇨🇭" }, { pos: "FWD", name: "Dario Vendell", nat: "🇨🇭" }
+        { pos: "GK",  name: "Miguel Bañuz",          nat: "🇪🇸" },
+        { pos: "RB",  name: "Lukas Steiner",         nat: "🇨🇭" },
+        { pos: "CB",  name: "Niko Varga",            nat: "🇭🇷" },
+        { pos: "CB",  name: "Matthias Frei",         nat: "🇨🇭" },
+        { pos: "LB",  name: "Adrien Moreau",         nat: "🇫🇷" },
+        { pos: "CDM", name: "Jonas Baumann",         nat: "🇨🇭" },
+        { pos: "CM",  name: "Milan Kovačević",       nat: "🇷🇸" },
+        { pos: "CAM", name: "Daniel Costa",          nat: "🇵🇹" },
+        { pos: "RW",  name: "Alejandro García",      nat: "🇪🇸" },
+        { pos: "LW",  name: "Nikolaos Papadopoulos", nat: "🇬🇷" },
+        { pos: "ST",  name: "Luka Rdekovič",         nat: "🇭🇷" },
+        { pos: "GK",  name: "Y. Rüegg",              nat: "🇨🇭" },
+        { pos: "DEF", name: "M. Amrein",             nat: "🇨🇭" },
+        { pos: "DEF", name: "F. Schüpbach",          nat: "🇨🇭" },
+        { pos: "MID", name: "G. Hodel",              nat: "🇨🇭" },
+        { pos: "MID", name: "E. Frutschi",           nat: "🇨🇭" },
+        { pos: "FWD", name: "J. Bolliger",           nat: "🇨🇭" },
+        { pos: "FWD", name: "R. Zünd",               nat: "🇨🇭" }
     ],
     "Bratislava Falcons": [
-        { pos: "GK", name: "Lukas Venvar", nat: "🇸🇰" }, { pos: "RB", name: "Mateo Vikdin", nat: "🇸🇰" }, { pos: "CB", name: "Bastian Vikvek", nat: "🇸🇰" }, { pos: "CB", name: "Emil Viklorn", nat: "🇸🇰" }, { pos: "LB", name: "Sandro Vikvich", nat: "🇸🇰" }, { pos: "CDM", name: "Adrian Vikdaro", nat: "🇸🇰" }, { pos: "CM", name: "Filip Viksen", nat: "🇨🇿" }, { pos: "CAM", name: "Noel Vikmir", nat: "🇸🇰" }, { pos: "RW", name: "Viktor Vikvane", nat: "🇸🇰" }, { pos: "LW", name: "Leon Vikkell", nat: "🇸🇰" }, { pos: "ST", name: "Marko Vikzic", nat: "🇦🇹" },
-        { pos: "GK", name: "Jan Viktov", nat: "🇸🇰" }, { pos: "DEF", name: "Tobias Vikren", nat: "🇸🇰" }, { pos: "DEF", name: "Ruben Vikdell", nat: "🇸🇰" }, { pos: "MID", name: "Ivo Vikvar", nat: "🇸🇰" }, { pos: "MID", name: "Alen Valdin", nat: "🇨🇿" }, { pos: "FWD", name: "Deni Valvek", nat: "🇸🇰" }, { pos: "FWD", name: "Marek Vallorn", nat: "🇸🇰" }
+        { pos: "GK",  name: "J. Hruška",        nat: "🇸🇰" }, { pos: "RB",  name: "M. Baran",        nat: "🇸🇰" }, { pos: "CB",  name: "P. Krajčí",       nat: "🇸🇰" }, { pos: "CB",  name: "T. Šulík",        nat: "🇸🇰" }, { pos: "LB",  name: "L. Benko",        nat: "🇸🇰" }, { pos: "CDM", name: "A. Šoltés",       nat: "🇸🇰" }, { pos: "CM",  name: "T. Bihári",       nat: "🇸🇰" }, { pos: "CAM", name: "F. Danko",        nat: "🇸🇰" }, { pos: "RW",  name: "D. Vrábel",       nat: "🇸🇰" }, { pos: "LW",  name: "R. Šimko",        nat: "🇸🇰" }, { pos: "ST",  name: "M. Krajčír",      nat: "🇸🇰" },
+        { pos: "GK",  name: "B. Lacko",         nat: "🇸🇰" }, { pos: "DEF", name: "E. Polák",        nat: "🇸🇰" }, { pos: "DEF", name: "G. Šidlo",        nat: "🇸🇰" }, { pos: "MID", name: "H. Hudec",        nat: "🇸🇰" }, { pos: "MID", name: "P. Macko",        nat: "🇸🇰" }, { pos: "FWD", name: "J. Turčan",       nat: "🇸🇰" }, { pos: "FWD", name: "O. Chovanec",     nat: "🇸🇰" }
     ],
     "FC Vaduzberg": [
-        { pos: "GK", name: "Oskar Valvich", nat: "🇱🇮" }, { pos: "RB", name: "Elias Valdaro", nat: "🇱🇮" }, { pos: "CB", name: "Robin Valsen", nat: "🇱🇮" }, { pos: "CB", name: "Miro Valmir", nat: "🇱🇮" }, { pos: "LB", name: "Damir Valvane", nat: "🇱🇮" }, { pos: "CDM", name: "Karlo Valkell", nat: "🇨🇭" }, { pos: "CM", name: "Andrej Valzic", nat: "🇱🇮" }, { pos: "CAM", name: "Petar Valtov", nat: "🇱🇮" }, { pos: "RW", name: "Loris Valren", nat: "🇱🇮" }, { pos: "LW", name: "Stefan Valdell", nat: "🇱🇮" }, { pos: "ST", name: "Gregor Valvar", nat: "🇦🇹" },
-        { pos: "GK", name: "Matis Vumdin", nat: "🇱🇮" }, { pos: "DEF", name: "Joris Vumvek", nat: "🇱🇮" }, { pos: "DEF", name: "Tilen Vumlorn", nat: "🇱🇮" }, { pos: "MID", name: "Bruno Vumvich", nat: "🇱🇮" }, { pos: "MID", name: "Rafael Vumdaro", nat: "🇱🇮" }, { pos: "FWD", name: "Elian Vumsen", nat: "🇱🇮" }, { pos: "FWD", name: "Aren Vummir", nat: "🇱🇮" }
+        { pos: "GK",  name: "J. Näscher",       nat: "🇱🇮" }, { pos: "RB",  name: "M. Beck",         nat: "🇱🇮" }, { pos: "CB",  name: "P. Ospelt",       nat: "🇱🇮" }, { pos: "CB",  name: "T. Schädler",     nat: "🇱🇮" }, { pos: "LB",  name: "L. Frick",        nat: "🇱🇮" }, { pos: "CDM", name: "M. Hasler",       nat: "🇱🇮" }, { pos: "CM",  name: "S. Vogt",         nat: "🇱🇮" }, { pos: "CAM", name: "F. Büchel",       nat: "🇱🇮" }, { pos: "RW",  name: "D. Hilti",        nat: "🇱🇮" }, { pos: "LW",  name: "R. Kindle",       nat: "🇱🇮" }, { pos: "ST",  name: "M. Marxer",       nat: "🇱🇮" },
+        { pos: "GK",  name: "B. Vogt",          nat: "🇱🇮" }, { pos: "DEF", name: "E. Quaderer",     nat: "🇱🇮" }, { pos: "DEF", name: "G. Beck",         nat: "🇱🇮" }, { pos: "MID", name: "H. Brunhart",     nat: "🇱🇮" }, { pos: "MID", name: "I. Schreiber",    nat: "🇱🇮" }, { pos: "FWD", name: "J. Sele",         nat: "🇱🇮" }, { pos: "FWD", name: "O. Batliner",     nat: "🇱🇮" }
     ],
     "MSK Dunaj": [
-        { pos: "GK", name: "Milan Vumvane", nat: "🇸🇰" }, { pos: "RB", name: "Tomas Vumkell", nat: "🇸🇰" }, { pos: "CB", name: "Niko Vumzic", nat: "🇸🇰" }, { pos: "CB", name: "Dario Vumtov", nat: "🇸🇰" }, { pos: "LB", name: "Lukas Vumren", nat: "🇸🇰" }, { pos: "CDM", name: "Mateo Vumdell", nat: "🇸🇰" }, { pos: "CM", name: "Bastian Vumvar", nat: "🇭🇺" }, { pos: "CAM", name: "Emil Vesdin", nat: "🇸🇰" }, { pos: "RW", name: "Sandro Vesvek", nat: "🇸🇰" }, { pos: "LW", name: "Adrian Veslorn", nat: "🇸🇰" }, { pos: "ST", name: "Filip Vesvich", nat: "🇨🇿" },
-        { pos: "GK", name: "Noel Vesdaro", nat: "🇸🇰" }, { pos: "DEF", name: "Viktor Vessen", nat: "🇸🇰" }, { pos: "DEF", name: "Leon Vesmir", nat: "🇸🇰" }, { pos: "MID", name: "Marko Vesvane", nat: "🇸🇰" }, { pos: "MID", name: "Jan Veskell", nat: "🇭🇷" }, { pos: "FWD", name: "Tobias Veszic", nat: "🇸🇰" }, { pos: "FWD", name: "Ruben Vestov", nat: "🇸🇰" }
+        { pos: "GK",  name: "J. Tomeček",       nat: "🇸🇰" }, { pos: "RB",  name: "M. Oravec",       nat: "🇸🇰" }, { pos: "CB",  name: "P. Hrušovský",    nat: "🇸🇰" }, { pos: "CB",  name: "T. Král'",        nat: "🇸🇰" }, { pos: "LB",  name: "L. Vlček",        nat: "🇸🇰" }, { pos: "CDM", name: "A. Chudík",       nat: "🇸🇰" }, { pos: "CM",  name: "D. Kubica",       nat: "🇸🇰" }, { pos: "CAM", name: "F. Lipka",        nat: "🇸🇰" }, { pos: "RW",  name: "D. Vajda",        nat: "🇸🇰" }, { pos: "LW",  name: "R. Slovák",       nat: "🇸🇰" }, { pos: "ST",  name: "T. Beňo",         nat: "🇸🇰" },
+        { pos: "GK",  name: "B. Rusnák",        nat: "🇸🇰" }, { pos: "DEF", name: "E. Kaščák",       nat: "🇸🇰" }, { pos: "DEF", name: "G. Tamáši",       nat: "🇸🇰" }, { pos: "MID", name: "H. Šeben",        nat: "🇸🇰" }, { pos: "MID", name: "M. Szabó",        nat: "🇸🇰" }, { pos: "FWD", name: "J. Hromník",      nat: "🇸🇰" }, { pos: "FWD", name: "O. Vlček",        nat: "🇸🇰" }
     ],
     "Grazer Sturmfeld": [
-        { pos: "GK", name: "Ivo Vesren", nat: "🇦🇹" }, { pos: "RB", name: "Alen Vesdell", nat: "🇦🇹" }, { pos: "CB", name: "Deni Vesvar", nat: "🇦🇹" }, { pos: "CB", name: "Marek Vyrdin", nat: "🇦🇹" }, { pos: "LB", name: "Oskar Vyrvek", nat: "🇦🇹" }, { pos: "CDM", name: "Elias Vyrlorn", nat: "🇩🇪" }, { pos: "CM", name: "Robin Vyrvich", nat: "🇦🇹" }, { pos: "CAM", name: "Miro Vyrdaro", nat: "🇦🇹" }, { pos: "RW", name: "Damir Vyrsen", nat: "🇦🇹" }, { pos: "LW", name: "Karlo Vyrmir", nat: "🇦🇹" }, { pos: "ST", name: "Andrej Vyrvane", nat: "🇸🇮" },
-        { pos: "GK", name: "Petar Vyrkell", nat: "🇦🇹" }, { pos: "DEF", name: "Loris Vyrzic", nat: "🇦🇹" }, { pos: "DEF", name: "Stefan Vyrtov", nat: "🇦🇹" }, { pos: "MID", name: "Gregor Vyrren", nat: "🇦🇹" }, { pos: "MID", name: "Matis Vyrdell", nat: "🇦🇹" }, { pos: "FWD", name: "Joris Vyrvar", nat: "🇦🇹" }, { pos: "FWD", name: "Tilen Kardin", nat: "🇦🇹" }
+        { pos: "GK",  name: "J. Riegler",       nat: "🇦🇹" }, { pos: "RB",  name: "M. Pichler",      nat: "🇦🇹" }, { pos: "CB",  name: "P. Höfler",       nat: "🇦🇹" }, { pos: "CB",  name: "T. Reisinger",    nat: "🇦🇹" }, { pos: "LB",  name: "L. Wimmer",       nat: "🇦🇹" }, { pos: "CDM", name: "A. Reiter",       nat: "🇦🇹" }, { pos: "CM",  name: "S. Gritsch",      nat: "🇦🇹" }, { pos: "CAM", name: "F. Mörth",        nat: "🇦🇹" }, { pos: "RW",  name: "D. Klammer",      nat: "🇦🇹" }, { pos: "LW",  name: "R. Nussbaumer",   nat: "🇦🇹" }, { pos: "ST",  name: "K. Wieland",      nat: "🇦🇹" },
+        { pos: "GK",  name: "B. Spitzer",       nat: "🇦🇹" }, { pos: "DEF", name: "E. Vogl",         nat: "🇦🇹" }, { pos: "DEF", name: "G. Haberl",       nat: "🇦🇹" }, { pos: "MID", name: "H. Zechner",      nat: "🇦🇹" }, { pos: "MID", name: "I. Leitner",      nat: "🇦🇹" }, { pos: "FWD", name: "J. Payer",        nat: "🇦🇹" }, { pos: "FWD", name: "O. Reiter",       nat: "🇦🇹" }
     ],
     "VfB Eisenstadt": [
-        { pos: "GK", name: "Bruno Karvek", nat: "🇩🇪" }, { pos: "RB", name: "Rafael Karlorn", nat: "🇩🇪" }, { pos: "CB", name: "Elian Karvich", nat: "🇩🇪" }, { pos: "CB", name: "Aren Kardaro", nat: "🇩🇪" }, { pos: "LB", name: "Milan Karsen", nat: "🇩🇪" }, { pos: "CDM", name: "Tomas Karmir", nat: "🇩🇪" }, { pos: "CM", name: "Niko Karvane", nat: "🇩🇪" }, { pos: "CAM", name: "Dario Karkell", nat: "🇦🇹" }, { pos: "RW", name: "Lukas Karzic", nat: "🇩🇪" }, { pos: "LW", name: "Mateo Kartov", nat: "🇩🇪" }, { pos: "ST", name: "Bastian Karren", nat: "🇩🇪" },
-        { pos: "GK", name: "Emil Kardell", nat: "🇩🇪" }, { pos: "DEF", name: "Sandro Karvar", nat: "🇩🇪" }, { pos: "DEF", name: "Adrian Keldin", nat: "🇩🇪" }, { pos: "MID", name: "Filip Kelvek", nat: "🇩🇪" }, { pos: "MID", name: "Noel Kellorn", nat: "🇨🇭" }, { pos: "FWD", name: "Viktor Kelvich", nat: "🇩🇪" }, { pos: "FWD", name: "Leon Keldaro", nat: "🇩🇪" }
+        { pos: "GK",  name: "J. Reuscher",      nat: "🇩🇪" }, { pos: "RB",  name: "M. Fink",         nat: "🇩🇪" }, { pos: "CB",  name: "P. Wolf",         nat: "🇩🇪" }, { pos: "CB",  name: "T. Albrecht",     nat: "🇩🇪" }, { pos: "LB",  name: "L. Gärtner",      nat: "🇩🇪" }, { pos: "CDM", name: "A. Sturm",        nat: "🇩🇪" }, { pos: "CM",  name: "S. Dörfler",      nat: "🇩🇪" }, { pos: "CAM", name: "F. Dörr",         nat: "🇩🇪" }, { pos: "RW",  name: "D. Lorenz",       nat: "🇩🇪" }, { pos: "LW",  name: "R. Ott",          nat: "🇩🇪" }, { pos: "ST",  name: "K. Bäuerle",      nat: "🇩🇪" },
+        { pos: "GK",  name: "B. Keller",        nat: "🇩🇪" }, { pos: "DEF", name: "E. Hübner",       nat: "🇩🇪" }, { pos: "DEF", name: "G. Stahl",        nat: "🇩🇪" }, { pos: "MID", name: "H. Rupp",         nat: "🇩🇪" }, { pos: "MID", name: "I. Baumann",      nat: "🇩🇪" }, { pos: "FWD", name: "J. Sauer",        nat: "🇩🇪" }, { pos: "FWD", name: "O. Emmerich",     nat: "🇩🇪" }
     ],
     "FC Alpenbruck": [
-        { pos: "GK", name: "Marko Kelsen", nat: "🇦🇹" }, { pos: "RB", name: "Jan Kelmir", nat: "🇦🇹" }, { pos: "CB", name: "Tobias Kelvane", nat: "🇦🇹" }, { pos: "CB", name: "Ruben Kelkell", nat: "🇦🇹" }, { pos: "LB", name: "Ivo Kelzic", nat: "🇦🇹" }, { pos: "CDM", name: "Alen Keltov", nat: "🇦🇹" }, { pos: "CM", name: "Deni Kelren", nat: "🇦🇹" }, { pos: "CAM", name: "Marek Keldell", nat: "🇦🇹" }, { pos: "RW", name: "Oskar Kelvar", nat: "🇦🇹" }, { pos: "LW", name: "Elias Kovdin", nat: "🇦🇹" }, { pos: "ST", name: "Robin Kovvek", nat: "🇷🇸" },
-        { pos: "GK", name: "Miro Kovlorn", nat: "🇦🇹" }, { pos: "DEF", name: "Damir Kovvich", nat: "🇦🇹" }, { pos: "DEF", name: "Karlo Kovdaro", nat: "🇦🇹" }, { pos: "MID", name: "Andrej Kovsen", nat: "🇦🇹" }, { pos: "MID", name: "Petar Kovmir", nat: "🇦🇹" }, { pos: "FWD", name: "Loris Kovvane", nat: "🇦🇹" }, { pos: "FWD", name: "Stefan Kovkell", nat: "🇦🇹" }
+        { pos: "GK",  name: "J. Steinacher",    nat: "🇦🇹" }, { pos: "RB",  name: "M. Rapp",         nat: "🇦🇹" }, { pos: "CB",  name: "P. Fröhlich",     nat: "🇦🇹" }, { pos: "CB",  name: "T. Pfister",      nat: "🇦🇹" }, { pos: "LB",  name: "L. Hold",         nat: "🇦🇹" }, { pos: "CDM", name: "A. Pöschl",       nat: "🇦🇹" }, { pos: "CM",  name: "S. Winkler",      nat: "🇦🇹" }, { pos: "CAM", name: "F. Zeiler",       nat: "🇦🇹" }, { pos: "RW",  name: "D. Mair",         nat: "🇦🇹" }, { pos: "LW",  name: "R. Kofler",       nat: "🇦🇹" }, { pos: "ST",  name: "L. Marković",     nat: "🇷🇸" },
+        { pos: "GK",  name: "B. Schranz",       nat: "🇦🇹" }, { pos: "DEF", name: "E. Gstrein",      nat: "🇦🇹" }, { pos: "DEF", name: "G. Raggl",        nat: "🇦🇹" }, { pos: "MID", name: "H. Neururer",     nat: "🇦🇹" }, { pos: "MID", name: "I. Reindl",       nat: "🇦🇹" }, { pos: "FWD", name: "J. Auer",         nat: "🇦🇹" }, { pos: "FWD", name: "O. Lechner",      nat: "🇦🇹" }
     ],
     "FC Moravsky": [
-        { pos: "GK", name: "Gregor Kovzic", nat: "🇨🇿" }, { pos: "RB", name: "Matis Kovtov", nat: "🇨🇿" }, { pos: "CB", name: "Joris Kovren", nat: "🇨🇿" }, { pos: "CB", name: "Tilen Kovdell", nat: "🇸🇰" }, { pos: "LB", name: "Bruno Kovvar", nat: "🇨🇿" }, { pos: "CDM", name: "Rafael Kundin", nat: "🇨🇿" }, { pos: "CM", name: "Elian Kunvek", nat: "🇨🇿" }, { pos: "CAM", name: "Aren Kunlorn", nat: "🇨🇿" }, { pos: "RW", name: "Milan Kunvich", nat: "🇵🇱" }, { pos: "LW", name: "Tomas Kundaro", nat: "🇨🇿" }, { pos: "ST", name: "Niko Kunsen", nat: "🇨🇿" },
-        { pos: "GK", name: "Dario Kunmir", nat: "🇨🇿" }, { pos: "DEF", name: "Lukas Kunvane", nat: "🇨🇿" }, { pos: "DEF", name: "Mateo Kunkell", nat: "🇨🇿" }, { pos: "MID", name: "Bastian Kunzic", nat: "🇨🇿" }, { pos: "MID", name: "Emil Kuntov", nat: "🇨🇿" }, { pos: "FWD", name: "Sandro Kunren", nat: "🇨🇿" }, { pos: "FWD", name: "Adrian Kundell", nat: "🇨🇿" }
+        { pos: "GK",  name: "J. Hurt",          nat: "🇨🇿" }, { pos: "RB",  name: "M. Válek",        nat: "🇨🇿" }, { pos: "CB",  name: "P. Kroupa",       nat: "🇨🇿" }, { pos: "CB",  name: "T. Sláma",        nat: "🇨🇿" }, { pos: "LB",  name: "L. Vrána",        nat: "🇨🇿" }, { pos: "CDM", name: "A. Mrázek",       nat: "🇨🇿" }, { pos: "CM",  name: "S. Bezděk",       nat: "🇨🇿" }, { pos: "CAM", name: "F. Havel",        nat: "🇨🇿" }, { pos: "RW",  name: "Jakub Wrona",     nat: "🇵🇱" }, { pos: "LW",  name: "R. Pánek",        nat: "🇨🇿" }, { pos: "ST",  name: "K. Vávra",        nat: "🇨🇿" },
+        { pos: "GK",  name: "B. Kroupa",        nat: "🇨🇿" }, { pos: "DEF", name: "E. Řezníček",     nat: "🇨🇿" }, { pos: "DEF", name: "G. Bílek",        nat: "🇨🇿" }, { pos: "MID", name: "H. Sedlák",       nat: "🇨🇿" }, { pos: "MID", name: "I. Matoušek",     nat: "🇨🇿" }, { pos: "FWD", name: "J. Šrámek",       nat: "🇨🇿" }, { pos: "FWD", name: "O. Čermák",       nat: "🇨🇿" }
     ],
     "FC Kronenburg": [
-        { pos: "GK", name: "Filip Kunvar", nat: "🇩🇪" }, { pos: "RB", name: "Noel Kekdin", nat: "🇩🇪" }, { pos: "CB", name: "Viktor Kekvek", nat: "🇩🇪" }, { pos: "CB", name: "Leon Keklorn", nat: "🇩🇪" }, { pos: "LB", name: "Marko Kekvich", nat: "🇩🇪" }, { pos: "CDM", name: "Jan Kekdaro", nat: "🇦🇹" }, { pos: "CM", name: "Tobias Keksen", nat: "🇩🇪" }, { pos: "CAM", name: "Ruben Kekmir", nat: "🇩🇪" }, { pos: "RW", name: "Ivo Kekvane", nat: "🇩🇪" }, { pos: "LW", name: "Alen Kekkell", nat: "🇸🇮" }, { pos: "ST", name: "Deni Kekzic", nat: "🇩🇪" },
-        { pos: "GK", name: "Marek Kektov", nat: "🇩🇪" }, { pos: "DEF", name: "Oskar Kekren", nat: "🇩🇪" }, { pos: "DEF", name: "Elias Kekdell", nat: "🇩🇪" }, { pos: "MID", name: "Robin Kekvar", nat: "🇩🇪" }, { pos: "MID", name: "Miro Kisdin", nat: "🇩🇪" }, { pos: "FWD", name: "Damir Kisvek", nat: "🇩🇪" }, { pos: "FWD", name: "Karlo Kislorn", nat: "🇩🇪" }
+        { pos: "GK",  name: "J. Seifert",       nat: "🇩🇪" }, { pos: "RB",  name: "M. Franke",       nat: "🇩🇪" }, { pos: "CB",  name: "P. Kirsch",       nat: "🇩🇪" }, { pos: "CB",  name: "T. Sauer",        nat: "🇩🇪" }, { pos: "LB",  name: "L. Kühl",         nat: "🇩🇪" }, { pos: "CDM", name: "A. Hartung",      nat: "🇩🇪" }, { pos: "CM",  name: "S. Lindner",      nat: "🇩🇪" }, { pos: "CAM", name: "F. Wenzel",       nat: "🇩🇪" }, { pos: "RW",  name: "D. Böhm",         nat: "🇩🇪" }, { pos: "LW",  name: "R. Steiner",      nat: "🇩🇪" }, { pos: "ST",  name: "K. Vogel",        nat: "🇩🇪" },
+        { pos: "GK",  name: "B. Hesse",         nat: "🇩🇪" }, { pos: "DEF", name: "E. Kluge",        nat: "🇩🇪" }, { pos: "DEF", name: "G. Engel",        nat: "🇩🇪" }, { pos: "MID", name: "H. Löwe",         nat: "🇩🇪" }, { pos: "MID", name: "I. Scholz",       nat: "🇩🇪" }, { pos: "FWD", name: "J. Burkhardt",    nat: "🇩🇪" }, { pos: "FWD", name: "O. Richter",      nat: "🇩🇪" }
     ],
     "NK Triglav": [
-        { pos: "GK", name: "Andrej Kisvich", nat: "🇸🇮" }, { pos: "RB", name: "Petar Kisdaro", nat: "🇸🇮" }, { pos: "CB", name: "Loris Kissen", nat: "🇸🇮" }, { pos: "CB", name: "Stefan Kismir", nat: "🇸🇮" }, { pos: "LB", name: "Gregor Kisvane", nat: "🇸🇮" }, { pos: "CDM", name: "Matis Kiskell", nat: "🇸🇮" }, { pos: "CM", name: "Joris Kiszic", nat: "🇭🇷" }, { pos: "CAM", name: "Tilen Kistov", nat: "🇸🇮" }, { pos: "RW", name: "Bruno Kisren", nat: "🇸🇮" }, { pos: "LW", name: "Rafael Kisdell", nat: "🇸🇮" }, { pos: "ST", name: "Elian Kisvar", nat: "🇷🇸" },
-        { pos: "GK", name: "Aren Kordin", nat: "🇸🇮" }, { pos: "DEF", name: "Milan Korvek", nat: "🇸🇮" }, { pos: "DEF", name: "Tomas Korlorn", nat: "🇸🇮" }, { pos: "MID", name: "Niko Korvich", nat: "🇸🇮" }, { pos: "MID", name: "Dario Kordaro", nat: "🇸🇮" }, { pos: "FWD", name: "Lukas Korsen", nat: "🇸🇮" }, { pos: "FWD", name: "Mateo Kormir", nat: "🇸🇮" }
+        { pos: "GK",  name: "J. Potočnik",      nat: "🇸🇮" }, { pos: "RB",  name: "M. Jamnik",       nat: "🇸🇮" }, { pos: "CB",  name: "P. Kogej",        nat: "🇸🇮" }, { pos: "CB",  name: "T. Suhadolc",     nat: "🇸🇮" }, { pos: "LB",  name: "L. Virant",       nat: "🇸🇮" }, { pos: "CDM", name: "A. Troha",        nat: "🇸🇮" }, { pos: "CM",  name: "M. Pavlin",       nat: "🇸🇮" }, { pos: "CAM", name: "F. Žagar",        nat: "🇸🇮" }, { pos: "RW",  name: "D. Kocjan",       nat: "🇸🇮" }, { pos: "LW",  name: "R. Prezelj",      nat: "🇸🇮" }, { pos: "ST",  name: "G. Vovk",         nat: "🇸🇮" },
+        { pos: "GK",  name: "B. Kunc",          nat: "🇸🇮" }, { pos: "DEF", name: "E. Praprotnik",   nat: "🇸🇮" }, { pos: "DEF", name: "G. Kos",          nat: "🇸🇮" }, { pos: "MID", name: "H. Mavrič",       nat: "🇸🇮" }, { pos: "MID", name: "I. Ferfila",      nat: "🇸🇮" }, { pos: "FWD", name: "J. Pungerčar",    nat: "🇸🇮" }, { pos: "FWD", name: "O. Skok",         nat: "🇸🇮" }
     ],
     "Slavia Hradec": [
-        { pos: "GK", name: "Bastian Korvane", nat: "🇨🇿" }, { pos: "RB", name: "Emil Korkell", nat: "🇨🇿" }, { pos: "CB", name: "Sandro Korzic", nat: "🇨🇿" }, { pos: "CB", name: "Adrian Kortov", nat: "🇨🇿" }, { pos: "LB", name: "Filip Korren", nat: "🇨🇿" }, { pos: "CDM", name: "Noel Kordell", nat: "🇨🇿" }, { pos: "CM", name: "Viktor Korvar", nat: "🇨🇿" }, { pos: "CAM", name: "Leon Kavdin", nat: "🇸🇰" }, { pos: "RW", name: "Marko Kavvek", nat: "🇨🇿" }, { pos: "LW", name: "Jan Kavlorn", nat: "🇨🇿" }, { pos: "ST", name: "Tobias Kavvich", nat: "🇳🇱" },
-        { pos: "GK", name: "Ruben Kavdaro", nat: "🇨🇿" }, { pos: "DEF", name: "Ivo Kavsen", nat: "🇨🇿" }, { pos: "DEF", name: "Alen Kavmir", nat: "🇨🇿" }, { pos: "MID", name: "Deni Kavvane", nat: "🇨🇿" }, { pos: "MID", name: "Marek Kavkell", nat: "🇨🇿" }, { pos: "FWD", name: "Oskar Kavzic", nat: "🇨🇿" }, { pos: "FWD", name: "Elias Kavtov", nat: "🇨🇿" }
+        { pos: "GK",  name: "J. Barták",        nat: "🇨🇿" }, { pos: "RB",  name: "M. Kolman",       nat: "🇨🇿" }, { pos: "CB",  name: "P. Čermák",       nat: "🇨🇿" }, { pos: "CB",  name: "T. Jirásek",      nat: "🇨🇿" }, { pos: "LB",  name: "L. Václavek",     nat: "🇨🇿" }, { pos: "CDM", name: "A. Šťovíček",     nat: "🇨🇿" }, { pos: "CM",  name: "S. Kryštof",      nat: "🇨🇿" }, { pos: "CAM", name: "F. Pospíšil",     nat: "🇨🇿" }, { pos: "RW",  name: "D. Zelený",       nat: "🇨🇿" }, { pos: "LW",  name: "R. Hovorka",      nat: "🇨🇿" }, { pos: "ST",  name: "K. Šmíd",         nat: "🇨🇿" },
+        { pos: "GK",  name: "B. Vlach",         nat: "🇨🇿" }, { pos: "DEF", name: "E. Šulc",         nat: "🇨🇿" }, { pos: "DEF", name: "G. Mácha",        nat: "🇨🇿" }, { pos: "MID", name: "H. Kubiš",        nat: "🇨🇿" }, { pos: "MID", name: "I. Čejka",        nat: "🇨🇿" }, { pos: "FWD", name: "J. Nosek",        nat: "🇨🇿" }, { pos: "FWD", name: "O. Skála",        nat: "🇨🇿" }
     ],
     "FC Drava": [
-        { pos: "GK", name: "Robin Kavren", nat: "🇸🇮" }, { pos: "RB", name: "Miro Kavdell", nat: "🇸🇮" }, { pos: "CB", name: "Damir Kavvar", nat: "🇸🇮" }, { pos: "CB", name: "Karlo Kendin", nat: "🇸🇮" }, { pos: "LB", name: "Andrej Kenvek", nat: "🇸🇮" }, { pos: "CDM", name: "Petar Kenlorn", nat: "🇸🇮" }, { pos: "CM", name: "Loris Kenvich", nat: "🇭🇷" }, { pos: "CAM", name: "Stefan Kendaro", nat: "🇸🇮" }, { pos: "RW", name: "Gregor Kensen", nat: "🇸🇮" }, { pos: "LW", name: "Matis Kenmir", nat: "🇸🇮" }, { pos: "ST", name: "Joris Kenvane", nat: "🇭🇺" },
-        { pos: "GK", name: "Tilen Kenkell", nat: "🇸🇮" }, { pos: "DEF", name: "Bruno Kenzic", nat: "🇸🇮" }, { pos: "DEF", name: "Rafael Kentov", nat: "🇸🇮" }, { pos: "MID", name: "Elian Kenren", nat: "🇸🇮" }, { pos: "MID", name: "Aren Kendell", nat: "🇸🇮" }, { pos: "FWD", name: "Milan Kenvar", nat: "🇸🇮" }, { pos: "FWD", name: "Tomas Kikdin", nat: "🇸🇮" }
+        { pos: "GK",  name: "J. Gorenc",        nat: "🇸🇮" }, { pos: "RB",  name: "M. Rodic",        nat: "🇸🇮" }, { pos: "CB",  name: "P. Rogelj",       nat: "🇸🇮" }, { pos: "CB",  name: "T. Petek",        nat: "🇸🇮" }, { pos: "LB",  name: "L. Krajnc",       nat: "🇸🇮" }, { pos: "CDM", name: "A. Rebernik",     nat: "🇸🇮" }, { pos: "CM",  name: "Marko Radić",     nat: "🇭🇷" }, { pos: "CAM", name: "F. Božičković",   nat: "🇸🇮" }, { pos: "RW",  name: "D. Skrbić",       nat: "🇸🇮" }, { pos: "LW",  name: "R. Ivačič",       nat: "🇸🇮" }, { pos: "ST",  name: "M. Farkas",       nat: "🇭🇺" },
+        { pos: "GK",  name: "B. Sorčan",        nat: "🇸🇮" }, { pos: "DEF", name: "E. Ristovski",    nat: "🇸🇮" }, { pos: "DEF", name: "G. Kolmanič",     nat: "🇸🇮" }, { pos: "MID", name: "H. Rovšek",       nat: "🇸🇮" }, { pos: "MID", name: "I. Šešlar",       nat: "🇸🇮" }, { pos: "FWD", name: "J. Matko",        nat: "🇸🇮" }, { pos: "FWD", name: "O. Milič",        nat: "🇸🇮" }
     ],
     "Kosice Dynamo": [
-        { pos: "GK", name: "Niko Kikvek", nat: "🇸🇰" }, { pos: "RB", name: "Dario Kiklorn", nat: "🇸🇰" }, { pos: "CB", name: "Lukas Kikvich", nat: "🇸🇰" }, { pos: "CB", name: "Mateo Kikdaro", nat: "🇭🇺" }, { pos: "LB", name: "Bastian Kiksen", nat: "🇸🇰" }, { pos: "CDM", name: "Emil Kikmir", nat: "🇸🇰" }, { pos: "CM", name: "Sandro Kikvane", nat: "🇸🇰" }, { pos: "CAM", name: "Adrian Kikkell", nat: "🇸🇰" }, { pos: "RW", name: "Filip Kikzic", nat: "🇸🇰" }, { pos: "LW", name: "Noel Kiktov", nat: "🇸🇰" }, { pos: "ST", name: "Viktor Kikren", nat: "🇨🇿" },
-        { pos: "GK", name: "Leon Kikdell", nat: "🇸🇰" }, { pos: "DEF", name: "Marko Kikvar", nat: "🇸🇰" }, { pos: "DEF", name: "Jan Kaldin", nat: "🇸🇰" }, { pos: "MID", name: "Tobias Kalvek", nat: "🇸🇰" }, { pos: "MID", name: "Ruben Kallorn", nat: "🇸🇰" }, { pos: "FWD", name: "Ivo Kalvich", nat: "🇸🇰" }, { pos: "FWD", name: "Alen Kaldaro", nat: "🇸🇰" }
+        { pos: "GK",  name: "J. Vaňo",          nat: "🇸🇰" }, { pos: "RB",  name: "M. Országh",      nat: "🇸🇰" }, { pos: "CB",  name: "P. Zeman",        nat: "🇸🇰" }, { pos: "CB",  name: "T. Čižmár",       nat: "🇸🇰" }, { pos: "LB",  name: "L. Horváth",      nat: "🇸🇰" }, { pos: "CDM", name: "A. Beňo",         nat: "🇸🇰" }, { pos: "CM",  name: "S. Zsák",         nat: "🇸🇰" }, { pos: "CAM", name: "F. Beňovský",     nat: "🇸🇰" }, { pos: "RW",  name: "D. Šimčák",       nat: "🇸🇰" }, { pos: "LW",  name: "R. Glišić",       nat: "🇸🇰" }, { pos: "ST",  name: "P. Palko",        nat: "🇸🇰" },
+        { pos: "GK",  name: "B. Haluška",       nat: "🇸🇰" }, { pos: "DEF", name: "E. Krajčí",       nat: "🇸🇰" }, { pos: "DEF", name: "G. Jacko",        nat: "🇸🇰" }, { pos: "MID", name: "H. Krivák",       nat: "🇸🇰" }, { pos: "MID", name: "I. Goljan",       nat: "🇸🇰" }, { pos: "FWD", name: "J. Hrabovský",    nat: "🇸🇰" }, { pos: "FWD", name: "O. Volešák",      nat: "🇸🇰" }
     ],
     "SV Rheinwald": [
-        { pos: "GK", name: "Deni Kalsen", nat: "🇩🇪" }, { pos: "RB", name: "Marek Kalmir", nat: "🇩🇪" }, { pos: "CB", name: "Oskar Kalvane", nat: "🇩🇪" }, { pos: "CB", name: "Elias Kalkell", nat: "🇩🇪" }, { pos: "LB", name: "Robin Kalzic", nat: "🇩🇪" }, { pos: "CDM", name: "Miro Kaltov", nat: "🇦🇹" }, { pos: "CM", name: "Damir Kalren", nat: "🇩🇪" }, { pos: "CAM", name: "Karlo Kaldell", nat: "🇳🇱" }, { pos: "RW", name: "Andrej Kalvar", nat: "🇩🇪" }, { pos: "LW", name: "Petar Kumdin", nat: "🇩🇪" }, { pos: "ST", name: "Loris Kumvek", nat: "🇩🇪" },
-        { pos: "GK", name: "Stefan Kumlorn", nat: "🇩🇪" }, { pos: "DEF", name: "Gregor Kumvich", nat: "🇩🇪" }, { pos: "DEF", name: "Matis Kumdaro", nat: "🇩🇪" }, { pos: "MID", name: "Joris Kumsen", nat: "🇩🇪" }, { pos: "MID", name: "Tilen Kummir", nat: "🇩🇪" }, { pos: "FWD", name: "Bruno Kumvane", nat: "🇩🇪" }, { pos: "FWD", name: "Rafael Kumkell", nat: "🇩🇪" }
+        { pos: "GK",  name: "J. Dörner",        nat: "🇩🇪" }, { pos: "RB",  name: "M. Siebert",      nat: "🇩🇪" }, { pos: "CB",  name: "P. Krämer",       nat: "🇩🇪" }, { pos: "CB",  name: "T. Gerber",       nat: "🇩🇪" }, { pos: "LB",  name: "L. Winter",       nat: "🇩🇪" }, { pos: "CDM", name: "A. Pohl",         nat: "🇩🇪" }, { pos: "CM",  name: "S. Engelmann",    nat: "🇩🇪" }, { pos: "CAM", name: "F. Habermann",    nat: "🇩🇪" }, { pos: "RW",  name: "D. Reichel",      nat: "🇩🇪" }, { pos: "LW",  name: "R. Höhn",         nat: "🇩🇪" }, { pos: "ST",  name: "K. Aumann",       nat: "🇩🇪" },
+        { pos: "GK",  name: "B. Lutz",          nat: "🇩🇪" }, { pos: "DEF", name: "E. Mertens",      nat: "🇩🇪" }, { pos: "DEF", name: "G. Tolksdorf",    nat: "🇩🇪" }, { pos: "MID", name: "H. Förstner",     nat: "🇩🇪" }, { pos: "MID", name: "I. Krämer",       nat: "🇩🇪" }, { pos: "FWD", name: "J. Brendel",      nat: "🇩🇪" }, { pos: "FWD", name: "O. Bode",         nat: "🇩🇪" }
     ],
     "Pecs Vihar": [
-        { pos: "GK", name: "Elian Kumzic", nat: "🇭🇺" }, { pos: "RB", name: "Aren Kumtov", nat: "🇭🇺" }, { pos: "CB", name: "Milan Kumren", nat: "🇭🇺" }, { pos: "CB", name: "Tomas Kumdell", nat: "🇭🇺" }, { pos: "LB", name: "Niko Kumvar", nat: "🇭🇺" }, { pos: "CDM", name: "Dario Kesdin", nat: "🇭🇺" }, { pos: "CM", name: "Lukas Kesvek", nat: "🇭🇷" }, { pos: "CAM", name: "Mateo Keslorn", nat: "🇭🇺" }, { pos: "RW", name: "Bastian Kesvich", nat: "🇭🇺" }, { pos: "LW", name: "Emil Kesdaro", nat: "🇭🇺" }, { pos: "ST", name: "Sandro Kessen", nat: "🇷🇸" },
-        { pos: "GK", name: "Adrian Kesmir", nat: "🇭🇺" }, { pos: "DEF", name: "Filip Kesvane", nat: "🇭🇺" }, { pos: "DEF", name: "Noel Keskell", nat: "🇭🇺" }, { pos: "MID", name: "Viktor Keszic", nat: "🇭🇺" }, { pos: "MID", name: "Leon Kestov", nat: "🇭🇺" }, { pos: "FWD", name: "Marko Kesren", nat: "🇭🇺" }, { pos: "FWD", name: "Jan Kesdell", nat: "🇭🇺" }
+        { pos: "GK",  name: "J. Máté",          nat: "🇭🇺" }, { pos: "RB",  name: "M. Farkas",       nat: "🇭🇺" }, { pos: "CB",  name: "P. Kiss",         nat: "🇭🇺" }, { pos: "CB",  name: "T. Lantos",       nat: "🇭🇺" }, { pos: "LB",  name: "L. Bodor",        nat: "🇭🇺" }, { pos: "CDM", name: "A. Sinka",        nat: "🇭🇺" }, { pos: "CM",  name: "M. Zsolnai",      nat: "🇭🇺" }, { pos: "CAM", name: "F. Bíró",         nat: "🇭🇺" }, { pos: "RW",  name: "D. Szatmári",     nat: "🇭🇺" }, { pos: "LW",  name: "R. Bódis",        nat: "🇭🇺" }, { pos: "ST",  name: "A. Vuković",      nat: "🇷🇸" },
+        { pos: "GK",  name: "B. Tihanyi",       nat: "🇭🇺" }, { pos: "DEF", name: "E. Balogh",       nat: "🇭🇺" }, { pos: "DEF", name: "G. Somodi",       nat: "🇭🇺" }, { pos: "MID", name: "H. Pintér",       nat: "🇭🇺" }, { pos: "MID", name: "I. Bakos",        nat: "🇭🇺" }, { pos: "FWD", name: "J. Fodor",        nat: "🇭🇺" }, { pos: "FWD", name: "O. Szente",       nat: "🇭🇺" }
     ],
     "Rhein Lions": [
-        { pos: "GK", name: "Tobias Kesvar", nat: "🇱🇮" }, { pos: "RB", name: "Ruben Kyrdin", nat: "🇱🇮" }, { pos: "CB", name: "Ivo Kyrvek", nat: "🇱🇮" }, { pos: "CB", name: "Alen Kyrlorn", nat: "🇱🇮" }, { pos: "LB", name: "Deni Kyrvich", nat: "🇱🇮" }, { pos: "CDM", name: "Marek Kyrdaro", nat: "🇨🇭" }, { pos: "CM", name: "Oskar Kyrsen", nat: "🇱🇮" }, { pos: "CAM", name: "Elias Kyrmir", nat: "🇱🇮" }, { pos: "RW", name: "Robin Kyrvane", nat: "🇱🇮" }, { pos: "LW", name: "Miro Kyrkell", nat: "🇫🇷" }, { pos: "ST", name: "Damir Kyrzic", nat: "🇱🇮" },
-        { pos: "GK", name: "Karlo Kyrtov", nat: "🇱🇮" }, { pos: "DEF", name: "Andrej Kyrren", nat: "🇱🇮" }, { pos: "DEF", name: "Petar Kyrdell", nat: "🇱🇮" }, { pos: "MID", name: "Loris Kyrvar", nat: "🇱🇮" }, { pos: "MID", name: "Stefan Dardin", nat: "🇱🇮" }, { pos: "FWD", name: "Gregor Darvek", nat: "🇱🇮" }, { pos: "FWD", name: "Matis Darlorn", nat: "🇱🇮" }
+        { pos: "GK",  name: "J. Schurti",       nat: "🇱🇮" }, { pos: "RB",  name: "M. Wanger",       nat: "🇱🇮" }, { pos: "CB",  name: "P. Hoop",         nat: "🇱🇮" }, { pos: "CB",  name: "T. Oehri",        nat: "🇱🇮" }, { pos: "LB",  name: "L. Allgäuer",     nat: "🇱🇮" }, { pos: "CDM", name: "J. Öhri",         nat: "🇱🇮" }, { pos: "CM",  name: "S. Jäger",        nat: "🇱🇮" }, { pos: "CAM", name: "F. Risch",        nat: "🇱🇮" }, { pos: "RW",  name: "D. Köhler",       nat: "🇱🇮" }, { pos: "LW",  name: "R. Wenaweser",    nat: "🇱🇮" }, { pos: "ST",  name: "M. Gubser",       nat: "🇱🇮" },
+        { pos: "GK",  name: "B. Kaiser",        nat: "🇱🇮" }, { pos: "DEF", name: "E. Wenaweser",    nat: "🇱🇮" }, { pos: "DEF", name: "G. Öhri",         nat: "🇱🇮" }, { pos: "MID", name: "H. Jäger",        nat: "🇱🇮" }, { pos: "MID", name: "I. Risch",        nat: "🇱🇮" }, { pos: "FWD", name: "J. Kaiser",       nat: "🇱🇮" }, { pos: "FWD", name: "O. Allgäuer",     nat: "🇱🇮" }
     ],
     "FC Alpenstern": [
-        { pos: "GK", name: "Joris Darvich", nat: "🇱🇮" }, { pos: "RB", name: "Tilen Dardaro", nat: "🇱🇮" }, { pos: "CB", name: "Bruno Darsen", nat: "🇱🇮" }, { pos: "CB", name: "Rafael Darmir", nat: "🇱🇮" }, { pos: "LB", name: "Elian Darvane", nat: "🇱🇮" }, { pos: "CDM", name: "Aren Darkell", nat: "🇨🇭" }, { pos: "CM", name: "Milan Darzic", nat: "🇱🇮" }, { pos: "CAM", name: "Tomas Dartov", nat: "🇱🇮" }, { pos: "RW", name: "Niko Darren", nat: "🇱🇮" }, { pos: "LW", name: "Dario Dardell", nat: "🇩🇪" }, { pos: "ST", name: "Lukas Darvar", nat: "🇱🇮" },
-        { pos: "GK", name: "Mateo Deldin", nat: "🇱🇮" }, { pos: "DEF", name: "Bastian Delvek", nat: "🇱🇮" }, { pos: "DEF", name: "Emil Dellorn", nat: "🇱🇮" }, { pos: "MID", name: "Sandro Delvich", nat: "🇱🇮" }, { pos: "MID", name: "Adrian Deldaro", nat: "🇱🇮" }, { pos: "FWD", name: "Filip Delsen", nat: "🇱🇮" }, { pos: "FWD", name: "Noel Delmir", nat: "🇱🇮" }
+        { pos: "GK",  name: "J. Wenaweser",     nat: "🇱🇮" }, { pos: "RB",  name: "M. Schurti",      nat: "🇱🇮" }, { pos: "CB",  name: "P. Köhler",       nat: "🇱🇮" }, { pos: "CB",  name: "T. Kaiser",       nat: "🇱🇮" }, { pos: "LB",  name: "L. Oehri",        nat: "🇱🇮" }, { pos: "CDM", name: "J. Hoop",         nat: "🇱🇮" }, { pos: "CM",  name: "S. Gubser",       nat: "🇱🇮" }, { pos: "CAM", name: "F. Jäger",        nat: "🇱🇮" }, { pos: "RW",  name: "D. Öhri",         nat: "🇱🇮" }, { pos: "LW",  name: "R. Allgäuer",     nat: "🇱🇮" }, { pos: "ST",  name: "M. Risch",        nat: "🇱🇮" },
+        { pos: "GK",  name: "B. Öhri",          nat: "🇱🇮" }, { pos: "DEF", name: "E. Kaiser",       nat: "🇱🇮" }, { pos: "DEF", name: "G. Schurti",      nat: "🇱🇮" }, { pos: "MID", name: "H. Köhler",       nat: "🇱🇮" }, { pos: "MID", name: "I. Wenaweser",    nat: "🇱🇮" }, { pos: "FWD", name: "J. Hoop",         nat: "🇱🇮" }, { pos: "FWD", name: "O. Gubser",       nat: "🇱🇮" }
     ],
     "FC Tatran": [
-        { pos: "GK", name: "Viktor Delvane", nat: "🇸🇰" }, { pos: "RB", name: "Leon Delkell", nat: "🇸🇰" }, { pos: "CB", name: "Marko Delzic", nat: "🇸🇰" }, { pos: "CB", name: "Jan Deltov", nat: "🇸🇰" }, { pos: "LB", name: "Tobias Delren", nat: "🇸🇰" }, { pos: "CDM", name: "Ruben Deldell", nat: "🇸🇰" }, { pos: "CM", name: "Ivo Delvar", nat: "🇭🇺" }, { pos: "CAM", name: "Alen Dovdin", nat: "🇸🇰" }, { pos: "RW", name: "Deni Dovvek", nat: "🇸🇰" }, { pos: "LW", name: "Marek Dovlorn", nat: "🇸🇰" }, { pos: "ST", name: "Oskar Dovvich", nat: "🇵🇱" },
-        { pos: "GK", name: "Elias Dovdaro", nat: "🇸🇰" }, { pos: "DEF", name: "Robin Dovsen", nat: "🇸🇰" }, { pos: "DEF", name: "Miro Dovmir", nat: "🇸🇰" }, { pos: "MID", name: "Damir Dovvane", nat: "🇸🇰" }, { pos: "MID", name: "Karlo Dovkell", nat: "🇸🇰" }, { pos: "FWD", name: "Andrej Dovzic", nat: "🇸🇰" }, { pos: "FWD", name: "Petar Dovtov", nat: "🇸🇰" }
+        { pos: "GK",  name: "J. Semrinec",      nat: "🇸🇰" }, { pos: "RB",  name: "M. Simčák",       nat: "🇸🇰" }, { pos: "CB",  name: "P. Mić",          nat: "🇸🇰" }, { pos: "CB",  name: "T. Dzuriš",       nat: "🇸🇰" }, { pos: "LB",  name: "L. Marcin",       nat: "🇸🇰" }, { pos: "CDM", name: "A. Bielik",       nat: "🇸🇰" }, { pos: "CM",  name: "D. Vanko",        nat: "🇸🇰" }, { pos: "CAM", name: "F. Herc",         nat: "🇸🇰" }, { pos: "RW",  name: "D. Koval",        nat: "🇸🇰" }, { pos: "LW",  name: "R. Bartošek",     nat: "🇸🇰" }, { pos: "ST",  name: "R. Lipták",       nat: "🇸🇰" },
+        { pos: "GK",  name: "B. Pindroch",      nat: "🇸🇰" }, { pos: "DEF", name: "E. Džogan",       nat: "🇸🇰" }, { pos: "DEF", name: "G. Sokol",        nat: "🇸🇰" }, { pos: "MID", name: "H. Kociš",        nat: "🇸🇰" }, { pos: "MID", name: "I. Bilovský",     nat: "🇸🇰" }, { pos: "FWD", name: "J. Mikúš",        nat: "🇸🇰" }, { pos: "FWD", name: "O. Zubák",        nat: "🇸🇰" }
     ],
     "Budapest Korona": [
-        { pos: "GK", name: "Loris Dovren", nat: "🇭🇺" }, { pos: "RB", name: "Stefan Dovdell", nat: "🇭🇺" }, { pos: "CB", name: "Gregor Dovvar", nat: "🇭🇺" }, { pos: "CB", name: "Matis Dundin", nat: "🇭🇺" }, { pos: "LB", name: "Joris Dunvek", nat: "🇭🇺" }, { pos: "CDM", name: "Tilen Dunlorn", nat: "🇭🇺" }, { pos: "CM", name: "Bruno Dunvich", nat: "🇭🇷" }, { pos: "CAM", name: "Rafael Dundaro", nat: "🇭🇺" }, { pos: "RW", name: "Elian Dunsen", nat: "🇭🇺" }, { pos: "LW", name: "Aren Dunmir", nat: "🇭🇺" }, { pos: "ST", name: "Milan Dunvane", nat: "🇧🇷" },
-        { pos: "GK", name: "Tomas Dunkell", nat: "🇭🇺" }, { pos: "DEF", name: "Niko Dunzic", nat: "🇭🇺" }, { pos: "DEF", name: "Dario Duntov", nat: "🇭🇺" }, { pos: "MID", name: "Lukas Dunren", nat: "🇭🇺" }, { pos: "MID", name: "Mateo Dundell", nat: "🇭🇺" }, { pos: "FWD", name: "Bastian Dunvar", nat: "🇭🇺" }, { pos: "FWD", name: "Emil Dekdin", nat: "🇭🇺" }
+        { pos: "GK",  name: "J. Végh",          nat: "🇭🇺" }, { pos: "RB",  name: "M. Berki",        nat: "🇭🇺" }, { pos: "CB",  name: "P. Winklhofer",   nat: "🇭🇺" }, { pos: "CB",  name: "T. Csizmadia",    nat: "🇭🇺" }, { pos: "LB",  name: "L. Bódis",        nat: "🇭🇺" }, { pos: "CDM", name: "A. Sipos",        nat: "🇭🇺" }, { pos: "CM",  name: "M. Takács",       nat: "🇭🇺" }, { pos: "CAM", name: "F. Bakos",        nat: "🇭🇺" }, { pos: "RW",  name: "D. Szente",       nat: "🇭🇺" }, { pos: "LW",  name: "R. Pintér",       nat: "🇭🇺" }, { pos: "ST",  name: "V. Ferraz",       nat: "🇧🇷" },
+        { pos: "GK",  name: "B. Vas",           nat: "🇭🇺" }, { pos: "DEF", name: "E. Szél",         nat: "🇭🇺" }, { pos: "DEF", name: "G. Sárközi",      nat: "🇭🇺" }, { pos: "MID", name: "H. Fodor",        nat: "🇭🇺" }, { pos: "MID", name: "I. Tímár",        nat: "🇭🇺" }, { pos: "FWD", name: "J. Török",        nat: "🇭🇺" }, { pos: "FWD", name: "O. Somogyi",      nat: "🇭🇺" }
     ],
     "Vienna Adler": [
-        { pos: "GK", name: "Sandro Dekvek", nat: "🇦🇹" }, { pos: "RB", name: "Adrian Deklorn", nat: "🇦🇹" }, { pos: "CB", name: "Filip Dekvich", nat: "🇦🇹" }, { pos: "CB", name: "Noel Dekdaro", nat: "🇦🇹" }, { pos: "LB", name: "Viktor Deksen", nat: "🇦🇹" }, { pos: "CDM", name: "Leon Dekmir", nat: "🇦🇹" }, { pos: "CM", name: "Marko Dekvane", nat: "🇦🇹" }, { pos: "CAM", name: "Jan Dekkell", nat: "🇩🇪" }, { pos: "RW", name: "Tobias Dekzic", nat: "🇦🇹" }, { pos: "LW", name: "Ruben Dektov", nat: "🇦🇹" }, { pos: "ST", name: "Ivo Dekren", nat: "🇷🇸" },
-        { pos: "GK", name: "Alen Dekdell", nat: "🇦🇹" }, { pos: "DEF", name: "Deni Dekvar", nat: "🇦🇹" }, { pos: "DEF", name: "Marek Disdin", nat: "🇦🇹" }, { pos: "MID", name: "Oskar Disvek", nat: "🇦🇹" }, { pos: "MID", name: "Elias Dislorn", nat: "🇦🇹" }, { pos: "FWD", name: "Robin Disvich", nat: "🇦🇹" }, { pos: "FWD", name: "Miro Disdaro", nat: "🇦🇹" }
-    ],
-    "SV Eisenwald": [
-        { pos: "GK", name: "Damir Dissen", nat: "🇦🇹" }, { pos: "RB", name: "Karlo Dismir", nat: "🇦🇹" }, { pos: "CB", name: "Andrej Disvane", nat: "🇦🇹" }, { pos: "CB", name: "Petar Diskell", nat: "🇦🇹" }, { pos: "LB", name: "Loris Diszic", nat: "🇦🇹" }, { pos: "CDM", name: "Stefan Distov", nat: "🇦🇹" }, { pos: "CM", name: "Gregor Disren", nat: "🇦🇹" }, { pos: "CAM", name: "Matis Disdell", nat: "🇦🇹" }, { pos: "RW", name: "Joris Disvar", nat: "🇦🇹" }, { pos: "LW", name: "Tilen Dordin", nat: "🇦🇹" }, { pos: "ST", name: "Bruno Dorvek", nat: "🇨🇿" },
-        { pos: "GK", name: "Rafael Dorlorn", nat: "🇦🇹" }, { pos: "DEF", name: "Elian Dorvich", nat: "🇦🇹" }, { pos: "DEF", name: "Aren Dordaro", nat: "🇦🇹" }, { pos: "MID", name: "Milan Dorsen", nat: "🇦🇹" }, { pos: "MID", name: "Tomas Dormir", nat: "🇦🇹" }, { pos: "FWD", name: "Niko Dorvane", nat: "🇦🇹" }, { pos: "FWD", name: "Dario Dorkell", nat: "🇦🇹" }
-    ],
-    "Debrecen Vasas": [
-        { pos: "GK", name: "Lukas Dorzic", nat: "🇭🇺" }, { pos: "RB", name: "Mateo Dortov", nat: "🇭🇺" }, { pos: "CB", name: "Bastian Dorren", nat: "🇭🇺" }, { pos: "CB", name: "Emil Dordell", nat: "🇭🇺" }, { pos: "LB", name: "Sandro Dorvar", nat: "🇭🇺" }, { pos: "CDM", name: "Adrian Davdin", nat: "🇭🇺" }, { pos: "CM", name: "Filip Davvek", nat: "🇭🇺" }, { pos: "CAM", name: "Noel Davlorn", nat: "🇭🇺" }, { pos: "RW", name: "Viktor Davvich", nat: "🇭🇺" }, { pos: "LW", name: "Leon Davdaro", nat: "🇭🇺" }, { pos: "ST", name: "Marko Davsen", nat: "🇸🇰" },
-        { pos: "GK", name: "Jan Davmir", nat: "🇭🇺" }, { pos: "DEF", name: "Tobias Davvane", nat: "🇭🇺" }, { pos: "DEF", name: "Ruben Davkell", nat: "🇭🇺" }, { pos: "MID", name: "Ivo Davzic", nat: "🇭🇺" }, { pos: "MID", name: "Alen Davtov", nat: "🇭🇺" }, { pos: "FWD", name: "Deni Davren", nat: "🇭🇺" }, { pos: "FWD", name: "Marek Davdell", nat: "🇭🇺" }
-    ],
-    "Gornik Bialystok": [
-        { pos: "GK", name: "Oskar Davvar", nat: "🇵🇱" }, { pos: "RB", name: "Elias Dendin", nat: "🇵🇱" }, { pos: "CB", name: "Robin Denvek", nat: "🇺🇦" }, { pos: "CB", name: "Miro Denlorn", nat: "🇵🇱" }, { pos: "LB", name: "Damir Denvich", nat: "🇵🇱" }, { pos: "CDM", name: "Karlo Dendaro", nat: "🇵🇱" }, { pos: "CM", name: "Andrej Densen", nat: "🇵🇱" }, { pos: "CAM", name: "Petar Denmir", nat: "🇵🇱" }, { pos: "RW", name: "Loris Denvane", nat: "🇵🇱" }, { pos: "LW", name: "Stefan Denkell", nat: "🇵🇱" }, { pos: "ST", name: "Gregor Denzic", nat: "🇧🇷" },
-        { pos: "GK", name: "Matis Dentov", nat: "🇵🇱" }, { pos: "DEF", name: "Joris Denren", nat: "🇵🇱" }, { pos: "DEF", name: "Tilen Dendell", nat: "🇵🇱" }, { pos: "MID", name: "Bruno Denvar", nat: "🇵🇱" }, { pos: "MID", name: "Rafael Dikdin", nat: "🇵🇱" }, { pos: "FWD", name: "Elian Dikvek", nat: "🇵🇱" }, { pos: "FWD", name: "Aren Diklorn", nat: "🇵🇱" }
-    ],
-    "FC Danubia": [
-        { pos: "GK", name: "Milan Dikvich", nat: "🇭🇺" }, { pos: "RB", name: "Tomas Dikdaro", nat: "🇭🇺" }, { pos: "CB", name: "Niko Diksen", nat: "🇭🇺" }, { pos: "CB", name: "Dario Dikmir", nat: "🇭🇺" }, { pos: "LB", name: "Lukas Dikvane", nat: "🇭🇺" }, { pos: "CDM", name: "Mateo Dikkell", nat: "🇭🇺" }, { pos: "CM", name: "Bastian Dikzic", nat: "🇸🇰" }, { pos: "CAM", name: "Emil Diktov", nat: "🇭🇺" }, { pos: "RW", name: "Sandro Dikren", nat: "🇭🇺" }, { pos: "LW", name: "Adrian Dikdell", nat: "🇭🇺" }, { pos: "ST", name: "Filip Dikvar", nat: "🇷🇸" },
-        { pos: "GK", name: "Noel Daldin", nat: "🇭🇺" }, { pos: "DEF", name: "Viktor Dalvek", nat: "🇭🇺" }, { pos: "DEF", name: "Leon Dallorn", nat: "🇭🇺" }, { pos: "MID", name: "Marko Dalvich", nat: "🇭🇺" }, { pos: "MID", name: "Jan Daldaro", nat: "🇭🇺" }, { pos: "FWD", name: "Tobias Dalsen", nat: "🇭🇺" }, { pos: "FWD", name: "Ruben Dalmir", nat: "🇭🇺" }
-    ],
-    "Warsaw Legion": [
-        { pos: "GK", name: "Ivo Dalvane", nat: "🇵🇱" }, { pos: "RB", name: "Alen Dalkell", nat: "🇵🇱" }, { pos: "CB", name: "Deni Dalzic", nat: "🇵🇱" }, { pos: "CB", name: "Marek Daltov", nat: "🇵🇱" }, { pos: "LB", name: "Oskar Dalren", nat: "🇵🇱" }, { pos: "CDM", name: "Elias Daldell", nat: "🇨🇿" }, { pos: "CM", name: "Robin Dalvar", nat: "🇵🇱" }, { pos: "CAM", name: "Miro Dumdin", nat: "🇵🇱" }, { pos: "RW", name: "Damir Dumvek", nat: "🇵🇱" }, { pos: "LW", name: "Karlo Dumlorn", nat: "🇵🇱" }, { pos: "ST", name: "Andrej Dumvich", nat: "🇦🇷" },
-        { pos: "GK", name: "Petar Dumdaro", nat: "🇵🇱" }, { pos: "DEF", name: "Loris Dumsen", nat: "🇵🇱" }, { pos: "DEF", name: "Stefan Dummir", nat: "🇵🇱" }, { pos: "MID", name: "Gregor Dumvane", nat: "🇵🇱" }, { pos: "MID", name: "Matis Dumkell", nat: "🇵🇱" }, { pos: "FWD", name: "Joris Dumzic", nat: "🇵🇱" }, { pos: "FWD", name: "Tilen Dumtov", nat: "🇵🇱" }
-    ],
-    "FC Wislania": [
-        { pos: "GK", name: "Bruno Dumren", nat: "🇵🇱" }, { pos: "RB", name: "Rafael Dumdell", nat: "🇵🇱" }, { pos: "CB", name: "Elian Dumvar", nat: "🇩🇪" }, { pos: "CB", name: "Aren Desdin", nat: "🇵🇱" }, { pos: "LB", name: "Milan Desvek", nat: "🇵🇱" }, { pos: "CDM", name: "Tomas Deslorn", nat: "🇵🇱" }, { pos: "CM", name: "Niko Desvich", nat: "🇵🇱" }, { pos: "CAM", name: "Dario Desdaro", nat: "🇵🇱" }, { pos: "RW", name: "Lukas Dessen", nat: "🇵🇱" }, { pos: "LW", name: "Mateo Desmir", nat: "🇵🇱" }, { pos: "ST", name: "Bastian Desvane", nat: "🇳🇬" },
-        { pos: "GK", name: "Emil Deskell", nat: "🇵🇱" }, { pos: "DEF", name: "Sandro Deszic", nat: "🇵🇱" }, { pos: "DEF", name: "Adrian Destov", nat: "🇵🇱" }, { pos: "MID", name: "Filip Desren", nat: "🇵🇱" }, { pos: "MID", name: "Noel Desdell", nat: "🇵🇱" }, { pos: "FWD", name: "Viktor Desvar", nat: "🇵🇱" }, { pos: "FWD", name: "Leon Dyrdin", nat: "🇵🇱" }
-    ]
-};
+        { pos: "GK",  name: "J. Stanković",     nat: "🇦🇹" }, { pos: "RB",  name: "M. Kvasnička",    nat: "🇦🇹" }, { pos: "CB",  name: "P. Wimberger",    nat: "🇦🇹" }, { pos: "CB",  name: "T. Mahrer",       nat: "🇦🇹" }, { pos: "LB",  name: "L. Baltaxa",      nat: "🇦🇹" }, { pos: "CDM", name: "A. Grünberger",   nat: "🇦🇹" }, { pos: "CM",  name: "S. Fink",         nat: "🇦🇹" }, { pos: "CAM", name: "F. Winkler",      nat: "🇦🇹" }, { pos: "RW",  name: "D. Fischer",      nat: "🇦🇹" }, { pos: "LW",  name: "R. Keles",        nat: "🇦🇹" }, { pos: "ST",  name: "L. Pavlović",     nat: "🇷🇸" },
+        { pos: "GK",  name: "B. Sahin",         nat: "🇦🇹" }, { pos: "DEF", name: "E. Handl",        nat: "🇦🇹" }, { pos: "DEF", name: "
 
 let activeStatCategory = 'goals';
 let homeSig = '';
@@ -1337,38 +1324,38 @@ function crest(name, size = '') {
 }
 
 const BASE_CLUBS = [
-  { flag:"🇨🇿", country:"Czechia",       name: "Marko Dyrvek",     w:8, d:2, l:0, gf:28, ga:12 },
-  { flag:"🇸🇮", country:"Slovenia",      name: "Jan Dyrlorn",       w:8, d:1, l:1, gf:22, ga:11 },
-  { flag:"🇸🇮", country:"Slovenia",      name: "Tobias Dyrvich",     w:7, d:2, l:1, gf:23, ga:9 },
-  { flag:"🇨🇿", country:"Czechia",       name: "Ruben Dyrdaro",       w:7, d:2, l:1, gf:27, ga:14 },
-  { flag:"🇩🇪", country:"Germany",       name: "Ivo Dyrsen",       w:7, d:1, l:2, gf:34, ga:14 },
-  { flag:"🇵🇱", country:"Poland",        name: "Alen Dyrmir",         w:7, d:1, l:2, gf:31, ga:14 },
-  { flag:"🇨🇭", country:"Switzerland",   name: "Deni Dyrvane",       w:6, d:1, l:3, gf:22, ga:18 },
-  { flag:"🇸🇰", country:"Slovakia",      name: "Marek Dyrkell",  w:5, d:3, l:2, gf:17, ga:14 },
-  { flag:"🇱🇮", country:"Liechtenstein", name: "Oskar Dyrzic",        w:6, d:0, l:4, gf:22, ga:20 },
-  { flag:"🇸🇰", country:"Slovakia",      name: "Elias Dyrtov",           w:5, d:2, l:3, gf:22, ga:15 },
-  { flag:"🇦🇹", country:"Austria",       name: "Robin Dyrren",    w:4, d:5, l:1, gf:19, ga:12 },
-  { flag:"🇩🇪", country:"Germany",       name: "Miro Dyrdell",      w:5, d:2, l:3, gf:17, ga:13 },
-  { flag:"🇦🇹", country:"Austria",       name: "Damir Dyrvar",       w:5, d:1, l:4, gf:23, ga:21 },
-  { flag:"🇨🇿", country:"Czechia",       name: "Karlo Mardin",         w:5, d:0, l:5, gf:17, ga:13 },
-  { flag:"🇩🇪", country:"Germany",       name: "Andrej Marvek",       w:5, d:0, l:5, gf:14, ga:17 },
-  { flag:"🇸🇮", country:"Slovenia",      name: "Petar Marlorn",          w:4, d:2, l:4, gf:22, ga:18 },
-  { flag:"🇨🇿", country:"Czechia",       name: "Loris Marvich",       w:4, d:2, l:4, gf:14, ga:11 },
-  { flag:"🇸🇮", country:"Slovenia",      name: "Stefan Mardaro",            w:4, d:2, l:4, gf:24, ga:22 },
-  { flag:"🇸🇰", country:"Slovakia",      name: "Gregor Marsen",       w:4, d:1, l:5, gf:9, ga:15 },
-  { flag:"🇩🇪", country:"Germany",       name: "Matis Marmir",        w:2, d:6, l:2, gf:13, ga:12 },
-  { flag:"🇭🇺", country:"Hungary",       name: "Joris Marvane",          w:3, d:3, l:4, gf:10, ga:16 },
-  { flag:"🇱🇮", country:"Liechtenstein", name: "Tilen Markell",         w:3, d:2, l:5, gf:14, ga:21 },
-  { flag:"🇱🇮", country:"Liechtenstein", name: "Bruno Marzic",       w:2, d:4, l:4, gf:11, ga:13 },
-  { flag:"🇸🇰", country:"Slovakia",      name: "Rafael Martov",           w:3, d:1, l:6, gf:16, ga:23 },
-  { flag:"🇭🇺", country:"Hungary",       name: "Elian Marren",     w:2, d:4, l:4, gf:11, ga:18 },
-  { flag:"🇦🇹", country:"Austria",       name: "Aren Mardell",        w:2, d:1, l:7, gf:6, ga:14 },
-  { flag:"🇦🇹", country:"Austria",       name: "Milan Marvar",        w:2, d:1, l:7, gf:8, ga:21 },
-  { flag:"🇭🇺", country:"Hungary",       name: "Tomas Meldin",      w:1, d:3, l:6, gf:8, ga:16 },
-  { flag:"🇵🇱", country:"Poland",        name: "Niko Melvek",    w:1, d:3, l:6, gf:10, ga:22 },
-  { flag:"🇭🇺", country:"Hungary",       name: "Dario Mellorn",          w:1, d:1, l:8, gf:6, ga:23 },
-  { flag:"🇵🇱", country:"Poland",        name: "Lukas Melvich",       w:1, d:1, l:8, gf:6, ga:23 },
-  { flag:"🇵🇱", country:"Poland",        name: "Mateo Meldaro",         w:1, d:0, l:9, gf:7, ga:28 }
+  { flag:"🇨🇿", country:"Czechia",       name:"FK Vltava Praha",     w:8, d:2, l:0, gf:28, ga:12 },
+  { flag:"🇸🇮", country:"Slovenia",      name:"Maribor Crown",       w:8, d:1, l:1, gf:22, ga:11 },
+  { flag:"🇸🇮", country:"Slovenia",      name:"Ljubljana Vihor",     w:7, d:2, l:1, gf:23, ga:9 },
+  { flag:"🇨🇿", country:"Czechia",       name:"Brno Viktoria",       w:7, d:2, l:1, gf:27, ga:14 },
+  { flag:"🇩🇪", country:"Germany",       name:"Dresden Adler",       w:7, d:1, l:2, gf:34, ga:14 },
+  { flag:"🇵🇱", country:"Poland",        name:"KS Krakovia",         w:7, d:1, l:2, gf:31, ga:14 },
+  { flag:"🇨🇭", country:"Switzerland",   name:"Matterhorn FC",       w:6, d:1, l:3, gf:22, ga:18 },
+  { flag:"🇸🇰", country:"Slovakia",      name:"Bratislava Falcons",  w:5, d:3, l:2, gf:17, ga:14 },
+  { flag:"🇱🇮", country:"Liechtenstein", name:"FC Vaduzberg",        w:6, d:0, l:4, gf:22, ga:20 },
+  { flag:"🇸🇰", country:"Slovakia",      name:"MSK Dunaj",           w:5, d:2, l:3, gf:22, ga:15 },
+  { flag:"🇦🇹", country:"Austria",       name:"Grazer Sturmfeld",    w:4, d:5, l:1, gf:19, ga:12 },
+  { flag:"🇩🇪", country:"Germany",       name:"VfB Eisenstadt",      w:5, d:2, l:3, gf:17, ga:13 },
+  { flag:"🇦🇹", country:"Austria",       name:"FC Alpenbruck",       w:5, d:1, l:4, gf:23, ga:21 },
+  { flag:"🇨🇿", country:"Czechia",       name:"FC Moravsky",         w:5, d:0, l:5, gf:17, ga:13 },
+  { flag:"🇩🇪", country:"Germany",       name:"FC Kronenburg",       w:5, d:0, l:5, gf:14, ga:17 },
+  { flag:"🇸🇮", country:"Slovenia",      name:"NK Triglav",          w:4, d:2, l:4, gf:22, ga:18 },
+  { flag:"🇨🇿", country:"Czechia",       name:"Slavia Hradec",       w:4, d:2, l:4, gf:14, ga:11 },
+  { flag:"🇸🇮", country:"Slovenia",      name:"FC Drava",            w:4, d:2, l:4, gf:24, ga:22 },
+  { flag:"🇸🇰", country:"Slovakia",      name:"Kosice Dynamo",       w:4, d:1, l:5, gf:9, ga:15 },
+  { flag:"🇩🇪", country:"Germany",       name:"SV Rheinwald",        w:2, d:6, l:2, gf:13, ga:12 },
+  { flag:"🇭🇺", country:"Hungary",       name:"Pecs Vihar",          w:3, d:3, l:4, gf:10, ga:16 },
+  { flag:"🇱🇮", country:"Liechtenstein", name:"Rhein Lions",         w:3, d:2, l:5, gf:14, ga:21 },
+  { flag:"🇱🇮", country:"Liechtenstein", name:"FC Alpenstern",       w:2, d:4, l:4, gf:11, ga:13 },
+  { flag:"🇸🇰", country:"Slovakia",      name:"FC Tatran",           w:3, d:1, l:6, gf:16, ga:23 },
+  { flag:"🇭🇺", country:"Hungary",       name:"Budapest Korona",     w:2, d:4, l:4, gf:11, ga:18 },
+  { flag:"🇦🇹", country:"Austria",       name:"Vienna Adler",        w:2, d:1, l:7, gf:6, ga:14 },
+  { flag:"🇦🇹", country:"Austria",       name:"SV Eisenwald",        w:2, d:1, l:7, gf:8, ga:21 },
+  { flag:"🇭🇺", country:"Hungary",       name:"Debrecen Vasas",      w:1, d:3, l:6, gf:8, ga:16 },
+  { flag:"🇵🇱", country:"Poland",        name:"Gornik Bialystok",    w:1, d:3, l:6, gf:10, ga:22 },
+  { flag:"🇭🇺", country:"Hungary",       name:"FC Danubia",          w:1, d:1, l:8, gf:6, ga:23 },
+  { flag:"🇵🇱", country:"Poland",        name:"Warsaw Legion",       w:1, d:1, l:8, gf:6, ga:23 },
+  { flag:"🇵🇱", country:"Poland",        name:"FC Wislania",         w:1, d:0, l:9, gf:7, ga:28 }
 ];
 
 // Generate ALL squads ONCE to ensure absolute consistency
@@ -2200,20 +2187,7 @@ function formatClock(seconds) {
 
 const isLivePhase = p => p === '1H' || p === '2H' || p === 'HT';
 
-function ordinalRank(rank) {
-  const mod100 = rank % 100;
-  const suffix = mod100 >= 11 && mod100 <= 13 ? 'th' : ({1:'st',2:'nd',3:'rd'}[rank % 10] || 'th');
-  return `${rank}${suffix}`;
-}
-
-function rankForTeam(teamName, table) {
-  const row = table.find(c => c.name === teamName);
-  return row ? ordinalRank(row.rank) : '—';
-}
-
-function matchRowHtml(m, table = buildTable()) {
-  const homeRank = rankForTeam(m.homeTeam, table);
-  const awayRank = rankForTeam(m.awayTeam, table);
+function matchRowHtml(m) {
   const d = new Date(m.startTime);
   let state = 'upcoming', status;
   const live = getLiveState(m, Date.now());
@@ -2244,9 +2218,9 @@ function matchRowHtml(m, table = buildTable()) {
 
   return `<button type="button" class="match-row ${state}" data-id="${m.id}">
       <span class="status" style="display:flex;flex-direction:column;gap:1px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.25">${status}</span>
-      <span class="team home" style="display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;font-weight:650;font-size:15px;"><span class="t-name">${m.homeTeam}<small class="team-rank">${homeRank}</small></span>${crest(m.homeTeam)}</span>
+      <span class="team home" style="display:flex;align-items:center;justify-content:flex-end;text-align:right;gap:10px;font-weight:650;font-size:15px;"><span class="t-name">${m.homeTeam}</span>${crest(m.homeTeam)}</span>
       ${score}
-      <span class="team away" style="display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;">${crest(m.awayTeam)}<span class="t-name">${m.awayTeam}<small class="team-rank">${awayRank}</small></span></span>
+      <span class="team away" style="display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;">${crest(m.awayTeam)}<span class="t-name">${m.awayTeam}</span></span>
     </button>`;
 }
 
@@ -2254,7 +2228,6 @@ function renderMatches() {
   const list = document.getElementById('matchesList');
   const selectedMd = matchdaySelect.value;
   const now = Date.now();
-  const standings = buildTable();
 
   let filtered = MATCH_SCHEDULE;
   if (selectedMd !== 'all') {
@@ -2285,7 +2258,7 @@ function renderMatches() {
   list.innerHTML = groups.map(g => `
     <section>
       <h2 style="display:flex;align-items:center;gap:8px;margin:0;padding:10px 2px;font-size:13px;font-weight:700;color:${g.live ? 'var(--accent)' : 'var(--muted)'}">${g.live ? '<i class="live-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);"></i>' : ''}${g.title}</h2>
-      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)">${g.items.map(m => matchRowHtml(m, standings)).join('')}</div>
+      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)">${g.items.map(matchRowHtml).join('')}</div>
     </section>`).join('');
 }
 
@@ -2390,11 +2363,8 @@ window.openModal = function(id) {
     if (!m) return;
     activeMatchId = id;
 
-    const standings = buildTable();
-    const homeRank = rankForTeam(m.homeTeam, standings);
-    const awayRank = rankForTeam(m.awayTeam, standings);
-    document.getElementById('mHomeTeam').innerHTML = `${crest(m.homeTeam, 'lg')}<span class="modal-team-label"><span>${m.homeTeam}</span><small class="modal-team-rank">${homeRank}</small></span>`;
-    document.getElementById('mAwayTeam').innerHTML = `${crest(m.awayTeam, 'lg')}<span class="modal-team-label"><span>${m.awayTeam}</span><small class="modal-team-rank">${awayRank}</small></span>`;
+    document.getElementById('mHomeTeam').innerHTML = `${crest(m.homeTeam, 'lg')}<span>${m.homeTeam}</span>`;
+    document.getElementById('mAwayTeam').innerHTML = `${crest(m.awayTeam, 'lg')}<span>${m.awayTeam}</span>`;
     document.getElementById('mEvents').innerHTML = '';
 
     updateModalData();
